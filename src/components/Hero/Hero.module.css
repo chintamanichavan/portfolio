@@ -1,0 +1,174 @@
+.hero {
+  background: var(--color-orange);
+  min-height: 100vh;
+  padding: 120px 64px 64px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle noise grain texture */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Main content ─── */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+
+/* ─── Eyebrow ─── */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  animation: fadeUp 0.8s ease both;
+}
+
+/* ─── Name ─── */
+.name {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-heading);
+  font-size: clamp(4.5rem, 11vw, 13rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: #fff;
+  margin: 0;
+}
+
+.nameLine {
+  display: block;
+  overflow: hidden;
+}
+
+.nameLine:nth-child(1) { animation: slideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+.nameLine:nth-child(2) { animation: slideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+
+.tagline {
+  animation: fadeUp 0.6s ease 0.4s both;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.6;
+  max-width: 380px;
+}
+
+
+/* ─── Typewriter cursor ─── */
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  background: rgba(255, 255, 255, 0.75);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 0.75s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ─── Scroll hint ─── */
+.scrollHint {
+  position: absolute;
+  right: 64px;
+  bottom: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 1;
+  animation: fadeUp 1.2s ease 0.8s both;
+}
+
+.scrollHint span:first-child {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  writing-mode: vertical-rl;
+}
+
+.scrollLine {
+  width: 1px !important;
+  height: 48px !important;
+  background: rgba(255, 255, 255, 0.3) !important;
+  animation: scrollPulse 2s ease-in-out infinite !important;
+  letter-spacing: normal !important;
+  writing-mode: horizontal-tb !important;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1);    }
+  50%       { opacity: 0.8; transform: scaleY(1.15); }
+}
+
+/* ─── Cards row ─── */
+.cardsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  position: relative;
+  z-index: 10;
+  margin-top: 48px;
+  margin-bottom: 0;
+}
+
+/* ─── Animations ─── */
+@keyframes slideUp {
+  from { transform: translateY(110%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+  .hero { padding: 104px 32px 48px; }
+  .scrollHint { right: 32px; }
+  .cardsRow { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 96px 20px 40px; }
+  .scrollHint { display: none; }
+  .cardsRow { grid-template-columns: 1fr; margin-bottom: 0; }
+}
+
+@media (max-width: 480px) {
+  .hero { padding: 88px 16px 36px; }
+  .content { gap: 24px; }
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .nameLine, .eyebrow, .bottom, .scrollHint { animation: none; }
+  .content { transition: none; }
+}

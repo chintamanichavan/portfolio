@@ -1,0 +1,194 @@
+.root {
+  background: #0c0c0f;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  font-family: "DM Mono", "Fira Code", monospace;
+}
+
+/* ── Status bar ── */
+.statusBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.statusLeft { display: flex; align-items: center; gap: 12px; }
+.statusRight { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+/* Circuit breaker badge */
+.circuitBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+
+.circuit_NORMAL   { background: rgba(74,222,128,0.1);  color: #4ade80; border: 1px solid rgba(74,222,128,0.25); }
+.circuit_WARNING  { background: rgba(251,191,36,0.1);  color: #fbbf24; border: 1px solid rgba(251,191,36,0.25); }
+.circuit_TRIGGERED{ background: rgba(248,113,113,0.1); color: #f87171; border: 1px solid rgba(248,113,113,0.25); }
+
+.circuitDot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(1.3); } }
+
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.statLabel { font-size: 0.58rem; letter-spacing: 0.14em; color: rgba(255,255,255,0.25); text-transform: uppercase; }
+.statVal   { font-size: 0.8rem;  font-weight: 600; color: rgba(255,255,255,0.8); }
+
+.runBtn {
+  background: #E8520A; color: #fff; border: none;
+  padding: 8px 18px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 600; font-family: inherit;
+  cursor: pointer; transition: background 0.2s, transform 0.15s;
+  flex-shrink: 0;
+}
+.runBtn:hover { background: #c2410c; transform: translateY(-1px); }
+.runBtnStop   { background: rgba(248,113,113,0.2); color: #f87171; border: 1px solid rgba(248,113,113,0.3); }
+.runBtnStop:hover { background: rgba(248,113,113,0.3); }
+
+/* ── Book ── */
+.bookWrap {
+  display: grid;
+  grid-template-columns: 1fr 120px 1fr;
+  gap: 0;
+}
+
+.side { padding: 0; }
+
+.sideHeader {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 16px;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 16px;
+  position: relative;
+  font-size: 0.78rem;
+  transition: background 0.15s;
+}
+.row:hover { background: rgba(255,255,255,0.03); }
+
+.depthBar {
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  pointer-events: none;
+  transition: width 0.3s ease;
+}
+
+.rowBid .depthBar { right: 0; left: auto; }
+.rowAsk .depthBar { left: 0; right: auto; }
+
+.bidPrice { color: #4ade80; font-weight: 600; position: relative; }
+.askPrice { color: #f87171; font-weight: 600; position: relative; }
+.qty      { color: rgba(255,255,255,0.55); position: relative; font-size: 0.74rem; }
+
+.rowTop { background: rgba(255,255,255,0.025); }
+
+/* ── Mid panel ── */
+.midPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 12px 8px;
+  border-left: 1px solid rgba(255,255,255,0.06);
+  border-right: 1px solid rgba(255,255,255,0.06);
+  gap: 6px;
+}
+
+.lastPrice {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+  transition: color 0.2s;
+  text-align: center;
+}
+.flash_up   { color: #4ade80 !important; }
+.flash_down { color: #f87171 !important; }
+
+.spread {
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.06em;
+}
+
+.tradeLog {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.tradeRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  transition: opacity 0.3s;
+}
+.tradePrice { color: rgba(255,255,255,0.6); }
+.tradeQty   { color: rgba(255,255,255,0.3); }
+
+/* ── Latency bar ── */
+.latencyBar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 20px;
+  background: rgba(255,255,255,0.02);
+  border-top: 1px solid rgba(255,255,255,0.07);
+  flex-wrap: wrap;
+}
+
+.latLabel {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.25);
+  font-weight: 700;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.latStat { display: flex; align-items: center; gap: 6px; }
+.latKey  { font-size: 0.65rem; color: rgba(255,255,255,0.3); }
+.latVal  { font-size: 0.78rem; font-weight: 600; color: #4ade80; }
+.latWarn { color: #f87171 !important; }
+
+.circuitMsg {
+  font-size: 0.72rem;
+  color: #f87171;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .bookWrap { grid-template-columns: 1fr 90px 1fr; }
+  .row { padding: 4px 10px; font-size: 0.7rem; }
+  .midPanel { padding: 8px 4px; }
+  .lastPrice { font-size: 0.82rem; }
+  .statusRight { gap: 12px; }
+}

@@ -1,0 +1,1 @@
+export { SkillPill } from "./SkillPill";

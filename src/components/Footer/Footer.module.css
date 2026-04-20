@@ -1,0 +1,9 @@
+.footer {
+  text-align: center;
+  padding: 20px;
+}
+
+.copyright {
+  color: var(--color-gray-400);
+  font-size: 0.82rem;
+}

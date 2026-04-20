@@ -1,0 +1,21 @@
+# Node
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+*.local
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Claude Code project state (private)
+.claude/
+
+# IDE / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store

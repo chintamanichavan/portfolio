@@ -1,0 +1,280 @@
+.root {
+  background: #0c0c0f;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  font-family: "DM Mono", "Fira Code", "Courier New", monospace;
+}
+
+/* ── Query bar ── */
+.queryBar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  flex-wrap: wrap;
+}
+
+.queryLabel {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  color: #E8520A;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.queryText {
+  flex: 1;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.5;
+  min-width: 200px;
+}
+
+.runBtn {
+  flex-shrink: 0;
+  background: #E8520A;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.runBtn:hover     { background: #c2410c; transform: translateY(-1px); }
+.runBtnReset      { background: rgba(255,255,255,0.1); }
+.runBtnReset:hover { background: rgba(255,255,255,0.18); }
+
+/* ── Pipeline ── */
+.pipeline {
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Row (node + output panel) ── */
+.row {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* ── Agent node ── */
+.node {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
+  transition: border-color 0.3s, background 0.3s;
+  min-height: 64px;
+  position: relative;
+}
+
+.node_active {
+  border-color: #E8520A;
+  background: rgba(232, 82, 10, 0.08);
+  box-shadow: 0 0 0 1px rgba(232,82,10,0.3), 0 0 20px rgba(232,82,10,0.12);
+}
+
+.node_done {
+  border-color: rgba(74, 222, 128, 0.4);
+  background: rgba(74, 222, 128, 0.04);
+}
+
+.nodeIcon {
+  font-size: 1.3rem;
+  color: rgba(255,255,255,0.3);
+  flex-shrink: 0;
+  transition: color 0.3s;
+}
+.node_active .nodeIcon { color: #E8520A; }
+.node_done   .nodeIcon { color: #4ade80; }
+
+.nodeLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.nodeDesc {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.35);
+  margin-top: 3px;
+}
+
+.spinner {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(232,82,10,0.25);
+  border-top-color: #E8520A;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+.nodeDone {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  color: #4ade80;
+}
+
+/* ── Output panel ── */
+.outputPanel {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  min-height: 64px;
+}
+
+.outputVisible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.docChunk {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: fadeIn 0.4s ease both;
+}
+
+.docChunk strong {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.7);
+  font-weight: 600;
+}
+
+.docChunk p {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.38);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.docId {
+  font-size: 0.65rem;
+  color: #E8520A;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.reasonStep {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.5;
+  animation: fadeIn 0.4s ease both;
+}
+
+.stepArrow { color: #E8520A; margin-right: 6px; }
+
+.check {
+  font-size: 0.72rem;
+  animation: fadeIn 0.4s ease both;
+}
+
+.checkPass { color: #4ade80; }
+.checkFail { color: #f87171; }
+
+/* ── Connector ── */
+.connector {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: 46px;
+  margin: 4px 0;
+  gap: 0;
+}
+
+.connectorLine {
+  width: 1px;
+  height: 24px;
+  background: rgba(255,255,255,0.1);
+  transition: background 0.4s;
+  margin-left: 20px;
+}
+
+.connectorActive { background: #E8520A; }
+
+.connectorDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  margin-left: 17px;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+
+.connectorDotActive {
+  background: #E8520A;
+  box-shadow: 0 0 8px rgba(232,82,10,0.6);
+}
+
+/* ── Final output ── */
+.outputBlock {
+  margin-top: 20px;
+  padding: 20px;
+  background: rgba(74, 222, 128, 0.04);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  border-radius: 10px;
+  animation: fadeIn 0.5s ease;
+}
+
+.outputLabel {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  color: #4ade80;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.outputAnswer {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.7;
+  font-family: var(--font-body), sans-serif;
+  margin: 0;
+}
+
+.cursor {
+  color: #4ade80;
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ── Responsive ── */
+@media (max-width: 720px) {
+  .row { grid-template-columns: 1fr; }
+  .outputPanel { transform: none; }
+  .connector { padding-left: 20px; }
+}

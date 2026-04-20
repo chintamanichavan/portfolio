@@ -1,0 +1,23 @@
+.wrapper {
+  margin-bottom: 48px;
+}
+
+.center {
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: var(--color-gray-400);
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+}
+
+@media (max-width: 480px) {
+  .wrapper { margin-bottom: 32px; }
+}

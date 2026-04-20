@@ -1,0 +1,97 @@
+.card {
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: var(--shadow-card);
+}
+
+.card.hovered {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Orange top accent that slides in on hover */
+.accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--color-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.card.hovered .accent {
+  transform: scaleX(1);
+}
+
+/* macOS dots */
+.dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.dotRed, .dotYellow, .dotGreen {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+.dotRed    { background: #FF5F57; }
+.dotYellow { background: #FFBD2E; }
+.dotGreen  { background: #28CA42; }
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.icon {
+  width: 48px; height: 48px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--color-orange), var(--color-orange-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: var(--color-gray-400);
+  font-size: 0.85rem;
+}
+
+.description {
+  color: var(--color-gray-600);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tag {
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: var(--color-orange-glow);
+  color: var(--color-orange);
+}

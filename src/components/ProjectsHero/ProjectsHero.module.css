@@ -1,0 +1,58 @@
+.hero {
+  background: var(--color-orange);
+  min-height: 55vh;
+  padding: 120px 48px 60px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 20%, rgba(255,255,255,0.12) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.avatarArea {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.avatar {
+  font-size: 8rem;
+  line-height: 1;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.2));
+  animation: float 4s ease-in-out infinite;
+}
+
+.titleArea {
+  position: relative;
+  z-index: 2;
+}
+
+.title {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 900;
+  color: var(--color-white);
+  line-height: 0.93;
+  letter-spacing: -3px;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.1rem;
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 100px 20px 48px; }
+  .avatar { font-size: 5rem; }
+  .title { letter-spacing: -2px; }
+}

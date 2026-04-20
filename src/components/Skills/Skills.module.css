@@ -1,0 +1,18 @@
+.section {
+  padding: 48px 48px 48px 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .section { padding: 48px 24px; }
+}
+
+@media (max-width: 480px) {
+  .section { padding: 28px 16px; }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+}
