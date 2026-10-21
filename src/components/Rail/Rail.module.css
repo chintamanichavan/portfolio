@@ -1,0 +1,54 @@
+.rail {
+  --p: 0;
+  --top: 232px;
+  --bottom: 150px;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: var(--rail);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 88px 0 28px;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+  pointer-events: none;
+  /* Stays readable over both the paper and the dark console. */
+  mix-blend-mode: difference;
+  filter: invert(1);
+}
+
+.rail span { writing-mode: vertical-rl; transform: rotate(180deg); }
+
+/* The tick scale between the two labels. */
+.rail::before {
+  content: "";
+  position: absolute;
+  top: var(--top);
+  bottom: var(--bottom);
+  left: 50%;
+  width: 9px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(currentColor 0 1px, transparent 1px 12px);
+  opacity: 0.6;
+}
+
+.marker {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--top) + var(--p) * (100vh - var(--top) - var(--bottom)));
+  width: 22px;
+  height: 2px;
+  transform: translateX(-50%);
+  background: var(--signal);
+}
+
+@media (max-width: 860px) {
+  .rail { display: none; }
+}

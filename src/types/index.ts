@@ -37,13 +37,6 @@ export interface Metric {
   label: string;
 }
 
-export interface Skill {
-  /** Skill name */
-  name: string;
-  /** Optional category for future grouping/filtering */
-  category?: "language" | "framework" | "devops" | "ml" | "other";
-}
-
 export interface SocialLink {
   platform: string;
   url: string;
@@ -71,15 +64,15 @@ export interface ResearchPaper {
   title: string;
   /** Ordered list — your name should be first if first-author */
   authors: string[];
-  /** Conference, journal, or workshop name */
-  venue: string;
-  year: number;
+  /** Conference, journal, or workshop name; absent until the paper is out */
+  venue?: string;
+  year?: number;
   /** 2–4 sentence abstract */
   abstract: string;
   pdfUrl?: string;
   doiUrl?: string;
   arxivUrl?: string;
   award?: string;
-  status?: "published" | "preprint" | "under-review";
+  status?: "published" | "preprint" | "under-review" | "in-design" | "planned";
   tags?: string[];
 }

@@ -1,0 +1,137 @@
+/* Charts and the explorer for the Trading Signal Replication page. Colours
+   follow the page's three groups: pale below t = 2, slate between 2 and 3,
+   ink past 3, with the t = 3 bar in the signal orange. */
+
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.axis { stroke: rgba(15, 27, 61, 0.35); stroke-width: 1; }
+.grid { stroke: rgba(15, 27, 61, 0.08); stroke-width: 1; }
+.tick { font: 400 11px var(--mono); fill: var(--soft); }
+.axisName { font: 500 11px var(--mono); fill: var(--soft); letter-spacing: 0.04em; }
+
+.below { fill: #cbd2e5; }
+.between { fill: #7a8cb8; }
+.past { fill: var(--ink); }
+.barLine { stroke-width: 1.5; }
+.usual { stroke: #7a8cb8; stroke-dasharray: 4 4; }
+.strict { stroke: var(--signal); }
+.lineLabel { font: 500 11px var(--mono); }
+.noise { fill: none; stroke: var(--soft); stroke-width: 1.5; stroke-dasharray: 2 4; }
+
+.lineStrict { fill: none; stroke: var(--ink); stroke-width: 2; }
+.lineLoose { fill: none; stroke: #7a8cb8; stroke-width: 2; }
+.dotStrict { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
+.dotLoose { fill: #7a8cb8; stroke: var(--paper); stroke-width: 2; }
+.publication { stroke: var(--signal); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.cross { stroke: rgba(15, 27, 61, 0.4); stroke-width: 1; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 12px;
+  font: 400 12px var(--mono);
+  color: var(--soft);
+}
+.key { display: inline-flex; align-items: center; gap: 8px; }
+.key i { display: inline-block; width: 14px; height: 10px; }
+.key i.keyLine { height: 0; border-top: 2px solid; }
+.key i.keyDash { height: 0; border-top: 2px dashed; }
+
+.tip {
+  position: absolute;
+  top: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font: 400 12px/1.6 var(--mono);
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.tip b { font-weight: 500; }
+
+/* ── Explorer ── */
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.searchBox {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font: 400 14px var(--mono);
+  color: var(--ink);
+}
+.searchBox:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
+
+.filter { display: flex; gap: 0; }
+.filter button {
+  padding: 9px 12px;
+  border: 1px solid var(--ink);
+  margin-left: -1px;
+  background: transparent;
+  font: 400 12px var(--mono);
+  color: var(--ink);
+  cursor: pointer;
+}
+.filter button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+.count { font: 400 12px var(--mono); color: var(--soft); }
+
+.tableWrap { overflow-x: auto; border: 1px solid var(--ink); max-height: 560px; overflow-y: auto; }
+.table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 0.9rem; }
+.table th {
+  position: sticky;
+  top: 0;
+  padding: 10px 12px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+  font: 500 11px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+  text-align: left;
+  white-space: nowrap;
+}
+.table th button { all: unset; cursor: pointer; }
+.table th button:focus-visible { outline: 2px solid var(--signal); }
+.table td { padding: 9px 12px; border-bottom: 1px solid rgba(15, 27, 61, 0.1); vertical-align: top; }
+.table tr { cursor: pointer; }
+.table tbody tr:hover td { background: rgba(232, 82, 10, 0.05); }
+.table tr.open td { background: rgba(232, 82, 10, 0.09); }
+.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.th.num { text-align: right; }
+.sub { display: block; font: 400 11px var(--mono); color: var(--soft); }
+
+.pill { display: inline-block; padding: 2px 7px; font: 500 10px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid; white-space: nowrap; }
+.pillT3 { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.pillT2 { color: var(--ink); border-color: #7a8cb8; background: rgba(122, 140, 184, 0.2); }
+.pillNeither { color: var(--soft); border-color: rgba(15, 27, 61, 0.25); }
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid var(--ink);
+}
+.detailTitle { font: 400 1.5rem/1.1 var(--serif); color: var(--ink); }
+.facts { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.facts div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(15, 27, 61, 0.1); padding-bottom: 6px; }
+.facts dt { font: 400 12px var(--mono); color: var(--soft); }
+.facts dd { margin: 0; font: 500 13px var(--mono); color: var(--ink); text-align: right; }
+
+@media (max-width: 720px) {
+  .detail { grid-template-columns: 1fr; }
+}

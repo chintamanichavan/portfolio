@@ -10,8 +10,8 @@ export function ResearchPage() {
       <ResearchHero />
       <section className={styles.section}>
         <SectionHeader
-          title="Publications"
-          subtitle={`${RESEARCH_PAPERS.length} papers, preprints, and conference proceedings.`}
+          title="Papers in progress"
+          subtitle="Three papers I am working toward. None is written or published yet."
         />
         <div className={styles.list}>
           {RESEARCH_PAPERS.map((paper, i) => (

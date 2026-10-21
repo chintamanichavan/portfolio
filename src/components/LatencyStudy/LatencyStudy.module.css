@@ -1,0 +1,60 @@
+/* The latency chart. p99.9, the number the study chased, is in the signal
+   orange; the other percentiles step from pale (typical) to ink (rare). */
+
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.axis { stroke: rgba(15, 27, 61, 0.35); stroke-width: 1; }
+.grid { stroke: rgba(15, 27, 61, 0.08); stroke-width: 1; }
+.tick { font: 400 11px var(--mono); fill: var(--soft); }
+.stageName { font: 500 12px var(--mono); fill: var(--ink); }
+.stageChange { font: 400 10px var(--mono); fill: var(--soft); }
+
+.p50 { stroke: #cbd2e5; fill: #cbd2e5; }
+.p99 { stroke: #7a8cb8; fill: #7a8cb8; }
+.p99_9 { stroke: var(--signal); fill: var(--signal); }
+.p99_99 { stroke: #3b4a75; fill: #3b4a75; }
+.max { stroke: var(--ink); fill: var(--ink); }
+
+.line { fill: none; stroke-width: 2; }
+.line.p99_9 { stroke-width: 3; }
+.line.max { stroke-dasharray: 2 4; }
+.whisker { stroke-width: 1.5; }
+.dot { stroke: var(--paper); stroke-width: 2; }
+
+.noise { fill: rgba(15, 27, 61, 0.07); }
+.noiseLabel { font: 400 10px var(--mono); fill: var(--soft); }
+.hover { fill: rgba(232, 82, 10, 0.05); }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 12px;
+  font: 400 12px var(--mono);
+  color: var(--soft);
+}
+.key { display: inline-flex; align-items: center; gap: 8px; }
+.key i { display: inline-block; width: 18px; height: 0; border-top: 3px solid; }
+.key i.dotted { border-top-style: dotted; }
+.key i.band { height: 10px; border: none; background: rgba(15, 27, 61, 0.12); }
+
+.tip {
+  position: absolute;
+  top: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font: 400 12px/1.6 var(--mono);
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.tip b { font-weight: 500; }
+
+.key i.p50 { border-color: #cbd2e5; }
+.key i.p99 { border-color: #7a8cb8; }
+.key i.p99_9 { border-color: var(--signal); }
+.key i.p99_99 { border-color: #3b4a75; }
+.key i.max { border-color: var(--ink); }

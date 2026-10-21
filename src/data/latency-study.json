@@ -1,0 +1,763 @@
+{
+ "machine": "AMD Ryzen 9 9900X, one pinned core, GCC 15 -O3",
+ "calls_per_run": 2000000,
+ "stages": [
+  {
+   "key": "0-baseline",
+   "label": "Before",
+   "change": "The engine as it was.",
+   "runs": [
+    {
+     "all": {
+      "p50": 80,
+      "p90": 250,
+      "p99": 430,
+      "p99_9": 7393,
+      "p99_99": 8876,
+      "max": 112692
+     },
+     "by_op": {
+      "add": {
+       "p50": 70,
+       "p99": 180,
+       "p99_9": 6572
+      },
+      "cross": {
+       "p50": 110,
+       "p99": 330,
+       "p99_9": 8045
+      },
+      "cancel": {
+       "p50": 170,
+       "p99": 410,
+       "p99_9": 1753
+      },
+      "modify": {
+       "p50": 310,
+       "p99": 601,
+       "p99_9": 7955
+      }
+     },
+     "allocations_per_call": 1.796,
+     "trims": 2722,
+     "slowest": {
+      "calls": 2016,
+      "with_trim": 2010,
+      "with_any_allocation": 2016,
+      "with_trades": 822,
+      "add": 896,
+      "cross": 510,
+      "cancel": 440,
+      "modify": 170
+     }
+    },
+    {
+     "all": {
+      "p50": 80,
+      "p90": 250,
+      "p99": 430,
+      "p99_9": 7664,
+      "p99_99": 8997,
+      "max": 119024
+     },
+     "by_op": {
+      "add": {
+       "p50": 70,
+       "p99": 190,
+       "p99_9": 7524
+      },
+      "cross": {
+       "p50": 110,
+       "p99": 330,
+       "p99_9": 8726
+      },
+      "cancel": {
+       "p50": 170,
+       "p99": 410,
+       "p99_9": 1753
+      },
+      "modify": {
+       "p50": 310,
+       "p99": 611,
+       "p99_9": 8736
+      }
+     },
+     "allocations_per_call": 1.796,
+     "trims": 2722,
+     "slowest": {
+      "calls": 2032,
+      "with_trim": 2028,
+      "with_any_allocation": 2032,
+      "with_trades": 863,
+      "add": 838,
+      "cross": 530,
+      "cancel": 471,
+      "modify": 193
+     }
+    },
+    {
+     "all": {
+      "p50": 80,
+      "p90": 250,
+      "p99": 430,
+      "p99_9": 6672,
+      "p99_99": 8856,
+      "max": 120808
+     },
+     "by_op": {
+      "add": {
+       "p50": 70,
+       "p99": 190,
+       "p99_9": 6512
+      },
+      "cross": {
+       "p50": 110,
+       "p99": 330,
+       "p99_9": 7554
+      },
+      "cancel": {
+       "p50": 170,
+       "p99": 410,
+       "p99_9": 1653
+      },
+      "modify": {
+       "p50": 310,
+       "p99": 611,
+       "p99_9": 7654
+      }
+     },
+     "allocations_per_call": 1.796,
+     "trims": 2722,
+     "slowest": {
+      "calls": 2002,
+      "with_trim": 1992,
+      "with_any_allocation": 2002,
+      "with_trades": 820,
+      "add": 847,
+      "cross": 494,
+      "cancel": 452,
+      "modify": 209
+     }
+    }
+   ]
+  },
+  {
+   "key": "1-ring-logs",
+   "label": "Fix 1",
+   "change": "Logs become fixed rings, allocated once.",
+   "runs": [
+    {
+     "all": {
+      "p50": 80,
+      "p90": 230,
+      "p99": 400,
+      "p99_9": 541,
+      "p99_99": 1482,
+      "max": 13936
+     },
+     "by_op": {
+      "add": {
+       "p50": 70,
+       "p99": 160,
+       "p99_9": 230
+      },
+      "cross": {
+       "p50": 100,
+       "p99": 280,
+       "p99_9": 370
+      },
+      "cancel": {
+       "p50": 160,
+       "p99": 380,
+       "p99_9": 460
+      },
+      "modify": {
+       "p50": 290,
+       "p99": 561,
+       "p99_9": 681
+      }
+     },
+     "allocations_per_call": 1.796,
+     "trims": 0,
+     "slowest": {
+      "calls": 2012,
+      "with_trim": 0,
+      "with_any_allocation": 2012,
+      "with_trades": 998,
+      "add": 105,
+      "cross": 34,
+      "cancel": 206,
+      "modify": 1667
+     }
+    },
+    {
+     "all": {
+      "p50": 80,
+      "p90": 240,
+      "p99": 410,
+      "p99_9": 551,
+      "p99_99": 1432,
+      "max": 16010
+     },
+     "by_op": {
+      "add": {
+       "p50": 70,
+       "p99": 160,
+       "p99_9": 230
+      },
+      "cross": {
+       "p50": 100,
+       "p99": 290,
+       "p99_9": 370
+      },
+      "cancel": {
+       "p50": 160,
+       "p99": 390,
+       "p99_9": 470
+      },
+      "modify": {
+       "p50": 300,
+       "p99": 581,
+       "p99_9": 701
+      }
+     },
+     "allocations_per_call": 1.796,
+     "trims": 0,
+     "slowest": {
+      "calls": 2314,
+      "with_trim": 0,
+      "with_any_allocation": 2314,
+      "with_trades": 1147,
+      "add": 111,
+      "cross": 33,
+      "cancel": 187,
+      "modify": 1983
+     }
+    },
+    {
+     "all": {
+      "p50": 80,
+      "p90": 230,
+      "p99": 410,
+      "p99_9": 551,
+      "p99_99": 1402,
+      "max": 14607
+     },
+     "by_op": {
+      "add": {
+       "p50": 70,
+       "p99": 160,
+       "p99_9": 230
+      },
+      "cross": {
+       "p50": 100,
+       "p99": 290,
+       "p99_9": 380
+      },
+      "cancel": {
+       "p50": 160,
+       "p99": 380,
+       "p99_9": 470
+      },
+      "modify": {
+       "p50": 300,
+       "p99": 571,
+       "p99_9": 671
+      }
+     },
+     "allocations_per_call": 1.796,
+     "trims": 0,
+     "slowest": {
+      "calls": 2028,
+      "with_trim": 0,
+      "with_any_allocation": 2028,
+      "with_trades": 972,
+      "add": 105,
+      "cross": 37,
+      "cancel": 210,
+      "modify": 1676
+     }
+    }
+   ]
+  },
+  {
+   "key": "2-event-buffer",
+   "label": "Fix 2",
+   "change": "Callers pass in a reusable buffer for events.",
+   "runs": [
+    {
+     "all": {
+      "p50": 80,
+      "p90": 230,
+      "p99": 400,
+      "p99_9": 541,
+      "p99_99": 1442,
+      "max": 22121
+     },
+     "by_op": {
+      "add": {
+       "p50": 70,
+       "p99": 160,
+       "p99_9": 220
+      },
+      "cross": {
+       "p50": 100,
+       "p99": 270,
+       "p99_9": 360
+      },
+      "cancel": {
+       "p50": 160,
+       "p99": 390,
+       "p99_9": 490
+      },
+      "modify": {
+       "p50": 280,
+       "p99": 561,
+       "p99_9": 701
+      }
+     },
+     "allocations_per_call": 0.633,
+     "trims": 0,
+     "slowest": {
+      "calls": 2170,
+      "with_trim": 0,
+      "with_any_allocation": 1028,
+      "with_trades": 914,
+      "add": 114,
+      "cross": 32,
+      "cancel": 300,
+      "modify": 1724
+     }
+    },
+    {
+     "all": {
+      "p50": 80,
+      "p90": 230,
+      "p99": 390,
+      "p99_9": 531,
+      "p99_99": 1452,
+      "max": 16891
+     },
+     "by_op": {
+      "add": {
+       "p50": 70,
+       "p99": 160,
+       "p99_9": 220
+      },
+      "cross": {
+       "p50": 100,
+       "p99": 270,
+       "p99_9": 340
+      },
+      "cancel": {
+       "p50": 160,
+       "p99": 380,
+       "p99_9": 470
+      },
+      "modify": {
+       "p50": 280,
+       "p99": 551,
+       "p99_9": 661
+      }
+     },
+     "allocations_per_call": 0.633,
+     "trims": 0,
+     "slowest": {
+      "calls": 2049,
+      "with_trim": 0,
+      "with_any_allocation": 1032,
+      "with_trades": 889,
+      "add": 101,
+      "cross": 45,
+      "cancel": 210,
+      "modify": 1693
+     }
+    },
+    {
+     "all": {
+      "p50": 80,
+      "p90": 230,
+      "p99": 390,
+      "p99_9": 520,
+      "p99_99": 1382,
+      "max": 15108
+     },
+     "by_op": {
+      "add": {
+       "p50": 70,
+       "p99": 150,
+       "p99_9": 220
+      },
+      "cross": {
+       "p50": 100,
+       "p99": 270,
+       "p99_9": 340
+      },
+      "cancel": {
+       "p50": 160,
+       "p99": 380,
+       "p99_9": 470
+      },
+      "modify": {
+       "p50": 270,
+       "p99": 541,
+       "p99_9": 641
+      }
+     },
+     "allocations_per_call": 0.633,
+     "trims": 0,
+     "slowest": {
+      "calls": 2202,
+      "with_trim": 0,
+      "with_any_allocation": 1127,
+      "with_trades": 920,
+      "add": 134,
+      "cross": 39,
+      "cancel": 238,
+      "modify": 1791
+     }
+    }
+   ]
+  },
+  {
+   "key": "3-pooled-memory",
+   "label": "Fix 3",
+   "change": "Pooled memory for book levels, queues and the order index.",
+   "runs": [
+    {
+     "all": {
+      "p50": 80,
+      "p90": 220,
+      "p99": 390,
+      "p99_9": 520,
+      "p99_99": 1422,
+      "max": 18815
+     },
+     "by_op": {
+      "add": {
+       "p50": 70,
+       "p99": 150,
+       "p99_9": 210
+      },
+      "cross": {
+       "p50": 100,
+       "p99": 270,
+       "p99_9": 340
+      },
+      "cancel": {
+       "p50": 150,
+       "p99": 370,
+       "p99_9": 440
+      },
+      "modify": {
+       "p50": 280,
+       "p99": 551,
+       "p99_9": 661
+      }
+     },
+     "allocations_per_call": 0.0,
+     "trims": 0,
+     "slowest": {
+      "calls": 2373,
+      "with_trim": 0,
+      "with_any_allocation": 0,
+      "with_trades": 932,
+      "add": 128,
+      "cross": 44,
+      "cancel": 199,
+      "modify": 2002
+     }
+    },
+    {
+     "all": {
+      "p50": 80,
+      "p90": 230,
+      "p99": 400,
+      "p99_9": 541,
+      "p99_99": 1362,
+      "max": 24105
+     },
+     "by_op": {
+      "add": {
+       "p50": 70,
+       "p99": 150,
+       "p99_9": 210
+      },
+      "cross": {
+       "p50": 100,
+       "p99": 270,
+       "p99_9": 350
+      },
+      "cancel": {
+       "p50": 160,
+       "p99": 380,
+       "p99_9": 480
+      },
+      "modify": {
+       "p50": 280,
+       "p99": 561,
+       "p99_9": 671
+      }
+     },
+     "allocations_per_call": 0.0,
+     "trims": 0,
+     "slowest": {
+      "calls": 2047,
+      "with_trim": 0,
+      "with_any_allocation": 0,
+      "with_trades": 742,
+      "add": 100,
+      "cross": 34,
+      "cancel": 253,
+      "modify": 1660
+     }
+    },
+    {
+     "all": {
+      "p50": 80,
+      "p90": 230,
+      "p99": 400,
+      "p99_9": 541,
+      "p99_99": 1512,
+      "max": 23975
+     },
+     "by_op": {
+      "add": {
+       "p50": 70,
+       "p99": 150,
+       "p99_9": 210
+      },
+      "cross": {
+       "p50": 100,
+       "p99": 270,
+       "p99_9": 350
+      },
+      "cancel": {
+       "p50": 160,
+       "p99": 390,
+       "p99_9": 480
+      },
+      "modify": {
+       "p50": 280,
+       "p99": 571,
+       "p99_9": 691
+      }
+     },
+     "allocations_per_call": 0.0,
+     "trims": 0,
+     "slowest": {
+      "calls": 2340,
+      "with_trim": 0,
+      "with_any_allocation": 0,
+      "with_trades": 867,
+      "add": 115,
+      "cross": 39,
+      "cancel": 259,
+      "modify": 1927
+     }
+    }
+   ]
+  },
+  {
+   "key": "4-direct-cancel",
+   "label": "Fix 4",
+   "change": "Cancel and modify go straight to the order.",
+   "runs": [
+    {
+     "all": {
+      "p50": 90,
+      "p90": 120,
+      "p99": 220,
+      "p99_9": 310,
+      "p99_99": 641,
+      "max": 24416
+     },
+     "by_op": {
+      "add": {
+       "p50": 90,
+       "p99": 160,
+       "p99_9": 220
+      },
+      "cross": {
+       "p50": 100,
+       "p99": 300,
+       "p99_9": 370
+      },
+      "cancel": {
+       "p50": 80,
+       "p99": 120,
+       "p99_9": 170
+      },
+      "modify": {
+       "p50": 160,
+       "p99": 260,
+       "p99_9": 340
+      }
+     },
+     "allocations_per_call": 0.0,
+     "trims": 0,
+     "slowest": {
+      "calls": 2256,
+      "with_trim": 0,
+      "with_any_allocation": 0,
+      "with_trades": 1771,
+      "add": 274,
+      "cross": 1517,
+      "cancel": 156,
+      "modify": 309
+     },
+     "busy_loop": {
+      "p50": 90,
+      "p90": 90,
+      "p99": 90,
+      "p99_9": 90,
+      "p99_99": 430,
+      "max": 14717
+     },
+     "calls_over_5us": {
+      "engine": 6,
+      "busy_loop": 5
+     }
+    },
+    {
+     "all": {
+      "p50": 90,
+      "p90": 120,
+      "p99": 220,
+      "p99_9": 310,
+      "p99_99": 641,
+      "max": 14126
+     },
+     "by_op": {
+      "add": {
+       "p50": 90,
+       "p99": 150,
+       "p99_9": 230
+      },
+      "cross": {
+       "p50": 100,
+       "p99": 300,
+       "p99_9": 380
+      },
+      "cancel": {
+       "p50": 80,
+       "p99": 120,
+       "p99_9": 180
+      },
+      "modify": {
+       "p50": 150,
+       "p99": 270,
+       "p99_9": 360
+      }
+     },
+     "allocations_per_call": 0.0,
+     "trims": 0,
+     "slowest": {
+      "calls": 2534,
+      "with_trim": 0,
+      "with_any_allocation": 0,
+      "with_trades": 2020,
+      "add": 294,
+      "cross": 1693,
+      "cancel": 187,
+      "modify": 360
+     },
+     "busy_loop": {
+      "p50": 90,
+      "p90": 90,
+      "p99": 90,
+      "p99_9": 90,
+      "p99_99": 420,
+      "max": 14878
+     },
+     "calls_over_5us": {
+      "engine": 7,
+      "busy_loop": 6
+     }
+    },
+    {
+     "all": {
+      "p50": 90,
+      "p90": 120,
+      "p99": 220,
+      "p99_9": 320,
+      "p99_99": 661,
+      "max": 4849
+     },
+     "by_op": {
+      "add": {
+       "p50": 90,
+       "p99": 150,
+       "p99_9": 220
+      },
+      "cross": {
+       "p50": 100,
+       "p99": 300,
+       "p99_9": 390
+      },
+      "cancel": {
+       "p50": 80,
+       "p99": 120,
+       "p99_9": 180
+      },
+      "modify": {
+       "p50": 150,
+       "p99": 260,
+       "p99_9": 360
+      }
+     },
+     "allocations_per_call": 0.0,
+     "trims": 0,
+     "slowest": {
+      "calls": 2084,
+      "with_trim": 0,
+      "with_any_allocation": 0,
+      "with_trades": 1548,
+      "add": 272,
+      "cross": 1335,
+      "cancel": 201,
+      "modify": 276
+     },
+     "busy_loop": {
+      "p50": 90,
+      "p90": 90,
+      "p99": 90,
+      "p99_9": 90,
+      "p99_99": 420,
+      "max": 13395
+     },
+     "calls_over_5us": {
+      "engine": 0,
+      "busy_loop": 3
+     }
+    }
+   ]
+  }
+ ],
+ "spread_test": {
+  "ticks_10": {
+   "cancel": {
+    "p50": 150,
+    "p99": 380,
+    "p99_9": 460
+   },
+   "modify": {
+    "p50": 270,
+    "p99": 541,
+    "p99_9": 651
+   }
+  },
+  "ticks_100": {
+   "cancel": {
+    "p50": 120,
+    "p99": 170,
+    "p99_9": 210
+   },
+   "modify": {
+    "p50": 240,
+    "p99": 350,
+    "p99_9": 440
+   }
+  }
+ }
+}

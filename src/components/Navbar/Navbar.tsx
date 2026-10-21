@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { useScrollPosition } from "../../hooks";
 import { NAV_LINKS, SITE_CONFIG } from "../../data/content";
 import styles from "./Navbar.module.css";
 
@@ -30,12 +29,10 @@ function NavItem({ label, href, onClick }: { label: string; href: string; onClic
 }
 
 export function Navbar() {
-  const scrollY = useScrollPosition();
-  const isScrolled = scrollY > 40;
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <nav className={`${styles.nav} ${isScrolled ? styles.scrolled : ""}`}>
+    <nav className={styles.nav}>
       <Link to="/" className={styles.logo}>{SITE_CONFIG.name}</Link>
 
       {/* Desktop links */}
@@ -43,9 +40,7 @@ export function Navbar() {
         {NAV_LINKS.map((link) => (
           <NavItem key={link.label} label={link.label} href={link.href} />
         ))}
-        <a href="mailto:hello@chintamani.dev" className={styles.btnPrimary}>
-          Get in Touch
-        </a>
+        <a href="#contact" className={styles.btnPrimary}>Contact</a>
       </div>
 
       {/* Mobile hamburger */}
@@ -68,13 +63,7 @@ export function Navbar() {
               onClick={() => setMobileOpen(false)}
             />
           ))}
-          <a
-            href="mailto:hello@chintamani.dev"
-            className={styles.btnPrimary}
-            onClick={() => setMobileOpen(false)}
-          >
-            Get in Touch
-          </a>
+          <a href="#contact" className={styles.btnPrimary} onClick={() => setMobileOpen(false)}>Contact</a>
         </div>
       )}
     </nav>

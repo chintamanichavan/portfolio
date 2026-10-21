@@ -1,169 +1,56 @@
 .card {
-  background: var(--color-white);
-  border: 1px solid var(--color-gray-200);
-  border-radius: var(--radius-md);
-  padding: 28px;
+  composes: plate lift from "../../styles/paper.module.css";
   position: relative;
-  overflow: hidden;
-  cursor: default;
-  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  box-shadow: var(--shadow-card);
-}
-
-.card.hovered {
-  box-shadow: var(--shadow-card-hover);
-}
-
-/* Orange top accent slides in on hover */
-.accent {
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 4px;
-  background: var(--color-orange);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s ease;
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
-}
-
-.card.hovered .accent {
-  transform: scaleX(1);
-}
-
-/* macOS dots */
-.dots {
   display: flex;
-  gap: 6px;
-  margin-bottom: 18px;
+  flex-direction: column;
+  padding: 24px;
 }
 
-.dotRed, .dotYellow, .dotGreen {
-  width: 10px; height: 10px; border-radius: 50%;
-}
-.dotRed    { background: #FF5F57; }
-.dotYellow { background: #FFBD2E; }
-.dotGreen  { background: #28CA42; }
-
-/* Year badge */
 .yearBadge {
+  composes: note from "../../styles/paper.module.css";
   position: absolute;
-  top: 20px;
-  right: 20px;
-  font-size: 0.78rem;
-  color: var(--color-gray-400);
-  font-weight: 500;
-}
-
-/* Header */
-.header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 14px;
-}
-
-.icon {
-  width: 48px; height: 48px;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, var(--color-orange), var(--color-orange-light));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.4rem;
-  flex-shrink: 0;
-}
-
-.title {
-  font-size: 1.1rem;
-  font-weight: 700;
+  top: 24px;
+  right: 24px;
 }
 
 .subtitle {
-  color: var(--color-gray-400);
-  font-size: 0.85rem;
+  composes: note from "../../styles/paper.module.css";
+  padding-right: 4em;
 }
 
-/* Description */
-.description {
-  color: var(--color-gray-600);
-  font-size: 0.95rem;
-  line-height: 1.6;
+.title {
+  composes: subheading from "../../styles/paper.module.css";
+  margin: 6px 0 14px;
 }
 
-/* Highlights */
+.description { composes: body from "../../styles/paper.module.css"; }
+
 .highlights {
   list-style: none;
-  margin-top: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  margin-top: 16px;
+  font: 400 12px/1.55 var(--mono);
+  color: var(--soft);
 }
 
 .highlight {
-  font-size: 0.875rem;
-  color: var(--color-gray-600);
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px dashed rgba(15, 27, 61, 0.22);
 }
 
-.highlight::before {
-  content: "→";
-  color: var(--color-orange);
-  font-size: 0.8rem;
-  flex-shrink: 0;
-}
-
-/* Tags */
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 6px;
+  margin: 18px 0 22px;
 }
 
-.tag {
-  padding: 4px 12px;
-  border-radius: var(--radius-full);
-  font-size: 0.8rem;
-  font-weight: 500;
-  background: var(--color-orange-glow);
-  color: var(--color-orange);
-}
+.tag { composes: tag from "../../styles/paper.module.css"; }
 
-/* Action buttons */
 .actions {
   display: flex;
   gap: 10px;
-  margin-top: 20px;
+  margin-top: auto;
 }
 
-.actionBtn {
-  padding: 8px 18px;
-  border-radius: var(--radius-full);
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-
-.actionBtnPrimary {
-  background: var(--color-orange);
-  color: var(--color-white);
-  border: none;
-}
-
-.actionBtnPrimary:hover {
-  background: var(--color-orange-dark);
-}
-
-.actionBtnOutline {
-  background: none;
-  border: 1.5px solid var(--color-gray-200);
-  color: var(--color-gray-600);
-}
-
-.actionBtnOutline:hover {
-  border-color: var(--color-orange);
-  color: var(--color-orange);
-}
+.actionBtn { composes: button from "../../styles/paper.module.css"; }
+.actionBtnPrimary { composes: buttonSolid from "../../styles/paper.module.css"; }

@@ -23,7 +23,7 @@ const POSTS: Post[] = [
   {
     id: "2",
     title: "Lock-Free Data Structures: What the Benchmarks Don't Tell You",
-    excerpt: "P99 < 1ms looks great on paper. But lock-free isn't magic — here's the nuance behind building Resilient-Trade's order book in Rust.",
+    excerpt: "P99 < 1ms looks great on paper. But lock-free isn't magic — here's the nuance behind building the matching engine's order book in C++23.",
     tag: "Systems",
     date: "Mar 2025",
     readTime: "8 min read",

@@ -1,0 +1,7 @@
+<!-- The hero in miniature: a descent curve on drafting paper, ending at the orange full stop. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#f3f5fa"/>
+  <path d="M8 0v32M16 0v32M24 0v32M0 8h32M0 16h32M0 24h32" stroke="#183078" stroke-opacity=".12"/>
+  <path d="M5 6C9 20 15 25 22 24" fill="none" stroke="#0f1b3d" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="24.5" cy="23.5" r="3.6" fill="#e8520a"/>
+</svg>

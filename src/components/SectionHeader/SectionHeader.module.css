@@ -1,23 +1,10 @@
-.wrapper {
-  margin-bottom: 48px;
-}
+.wrapper { margin-bottom: clamp(24px, 3vw, 44px); }
 
-.center {
-  text-align: center;
-}
+.center { text-align: center; }
 
-.title {
-  font-size: clamp(1.8rem, 5vw, 2.8rem);
-  font-weight: 800;
-  letter-spacing: -1px;
-  margin-bottom: 12px;
-}
+.title { composes: heading from "../../styles/paper.module.css"; }
 
 .subtitle {
-  color: var(--color-gray-400);
-  font-size: clamp(0.9rem, 2vw, 1.05rem);
-}
-
-@media (max-width: 480px) {
-  .wrapper { margin-bottom: 32px; }
+  composes: note from "../../styles/paper.module.css";
+  margin-top: 12px;
 }

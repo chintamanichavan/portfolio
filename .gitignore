@@ -19,3 +19,7 @@ dist-ssr/
 !.vscode/extensions.json
 .idea/
 .DS_Store
+
+# Built by ~/code/trading-signal-replication (uv run python -m signals.run) and
+# copied here. Derived from data whose source states no licence: not committed.
+public/data/signal-replication.json

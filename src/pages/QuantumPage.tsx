@@ -36,7 +36,7 @@ export function QuantumPage() {
             <div className={styles.breadcrumb}>
               <a href="/">Home</a>
               <span>/</span>
-              <span style={{ color: "rgba(255,255,255,0.55)" }}>Quantum Computing</span>
+              <span>Quantum Computing</span>
             </div>
             <div className={styles.heroMeta}>
               <span className={styles.tag}>PhD Research</span>
@@ -49,11 +49,6 @@ export function QuantumPage() {
               and the intersection of quantum computation with machine learning —
               building toward practical quantum advantage.
             </p>
-          </div>
-          <div className={styles.circuitBg} aria-hidden="true">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className={styles.circuitLine} style={{ animationDelay: `${i * 0.4}s` }} />
-            ))}
           </div>
         </header>
 

@@ -1,0 +1,19 @@
+/* The figure beside the headline. */
+.plot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 13 / 10;
+}
+
+.reading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin-top: 4px;
+  font: 400 12px/1.5 var(--mono);
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.reading b { font-weight: 500; color: var(--ink); }

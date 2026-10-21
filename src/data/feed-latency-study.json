@@ -1,0 +1,889 @@
+{
+ "instruments": 200,
+ "incremental_packets": 1000000,
+ "stages": [
+  {
+   "key": "0-baseline",
+   "label": "Before",
+   "change": "The handler as it was.",
+   "runs": [
+    {
+     "latency_ns": {
+      "applied": {
+       "calls": 2259720,
+       "p50": 70,
+       "p99": 360,
+       "p99_9": 450,
+       "max": 18514
+      },
+      "duplicate": {
+       "calls": 2255332,
+       "p50": 20,
+       "p99": 30,
+       "p99_9": 70,
+       "max": 15729
+      },
+      "snapshot_ignored": {
+       "calls": 1328809,
+       "p50": 20,
+       "p99": 20,
+       "p99_9": 30,
+       "max": 9608
+      },
+      "recovering": {
+       "calls": 18767,
+       "p50": 50,
+       "p99": 380,
+       "p99_9": 581,
+       "max": 1643
+      },
+      "gap_declared": {
+       "calls": 14,
+       "p50": 26359,
+       "p99": 46688,
+       "p99_9": 46688,
+       "max": 46688
+      },
+      "cycle_completed": {
+       "calls": 12,
+       "p50": 28994,
+       "p99": 29505,
+       "p99_9": 29505,
+       "max": 29505
+      },
+      "all": {
+       "calls": 5862654,
+       "p50": 20,
+       "p99": 270,
+       "p99_9": 430,
+       "max": 46688
+      }
+     },
+     "busy_loop_max": 32381,
+     "calls_over_5us": {
+      "handler": 34,
+      "busy_loop": 10
+     },
+     "slowest_0_1_percent": {
+      "threshold_ns": 430,
+      "calls": 6947,
+      "applied": 6696,
+      "duplicate": 52,
+      "snapshot_ignored": 36,
+      "recovering": 137,
+      "gap_declared": 14,
+      "cycle_completed": 12,
+      "other": 0
+     },
+     "slowest_10": [
+      {
+       "ns": 46688,
+       "kind": "gap_declared",
+       "replayed": 0,
+       "allocations": 0
+      },
+      {
+       "ns": 44654,
+       "kind": "gap_declared",
+       "replayed": 0,
+       "allocations": 0
+      },
+      {
+       "ns": 40596,
+       "kind": "gap_declared",
+       "replayed": 0,
+       "allocations": 0
+      },
+      {
+       "ns": 31880,
+       "kind": "gap_declared",
+       "replayed": 0,
+       "allocations": 0
+      },
+      {
+       "ns": 30487,
+       "kind": "gap_declared",
+       "replayed": 0,
+       "allocations": 0
+      },
+      {
+       "ns": 29686,
+       "kind": "gap_declared",
+       "replayed": 0,
+       "allocations": 0
+      },
+      {
+       "ns": 29505,
+       "kind": "cycle_completed",
+       "replayed": 632,
+       "allocations": 0
+      },
+      {
+       "ns": 29465,
+       "kind": "cycle_completed",
+       "replayed": 684,
+       "allocations": 0
+      },
+      {
+       "ns": 29395,
+       "kind": "cycle_completed",
+       "replayed": 469,
+       "allocations": 0
+      },
+      {
+       "ns": 29044,
+       "kind": "cycle_completed",
+       "replayed": 687,
+       "allocations": 0
+      }
+     ],
+     "allocations_per_call": 0.0,
+     "gaps": 14,
+     "datagrams": 5862654
+    },
+    {
+     "latency_ns": {
+      "applied": {
+       "calls": 2259720,
+       "p50": 70,
+       "p99": 360,
+       "p99_9": 450,
+       "max": 15739
+      },
+      "duplicate": {
+       "calls": 2255332,
+       "p50": 20,
+       "p99": 30,
+       "p99_9": 80,
+       "max": 15749
+      },
+      "snapshot_ignored": {
+       "calls": 1328809,
+       "p50": 20,
+       "p99": 20,
+       "p99_9": 30,
+       "max": 11642
+      },
+      "recovering": {
+       "calls": 18767,
+       "p50": 50,
+       "p99": 330,
+       "p99_9": 571,
+       "max": 1793
+      },
+      "gap_declared": {
+       "calls": 14,
+       "p50": 27542,
+       "p99": 51427,
+       "p99_9": 51427,
+       "max": 51427
+      },
+      "cycle_completed": {
+       "calls": 12,
+       "p50": 28974,
+       "p99": 30096,
+       "p99_9": 30096,
+       "max": 30096
+      },
+      "all": {
+       "calls": 5862654,
+       "p50": 20,
+       "p99": 270,
+       "p99_9": 430,
+       "max": 51427
+      }
+     },
+     "busy_loop_max": 14216,
+     "calls_over_5us": {
+      "handler": 38,
+      "busy_loop": 8
+     },
+     "slowest_0_1_percent": {
+      "threshold_ns": 430,
+      "calls": 6957,
+      "applied": 6757,
+      "duplicate": 45,
+      "snapshot_ignored": 33,
+      "recovering": 96,
+      "gap_declared": 14,
+      "cycle_completed": 12,
+      "other": 0
+     },
+     "slowest_10": [
+      {
+       "ns": 51427,
+       "kind": "gap_declared",
+       "replayed": 0,
+       "allocations": 0
+      },
+      {
+       "ns": 43902,
+       "kind": "gap_declared",
+       "replayed": 0,
+       "allocations": 0
+      },
+      {
+       "ns": 32771,
+       "kind": "gap_declared",
+       "replayed": 0,
+       "allocations": 0
+      },
+      {
+       "ns": 30096,
+       "kind": "cycle_completed",
+       "replayed": 401,
+       "allocations": 0
+      },
+      {
+       "ns": 30036,
+       "kind": "cycle_completed",
+       "replayed": 632,
+       "allocations": 0
+      },
+      {
+       "ns": 29826,
+       "kind": "cycle_completed",
+       "replayed": 510,
+       "allocations": 0
+      },
+      {
+       "ns": 29756,
+       "kind": "gap_declared",
+       "replayed": 0,
+       "allocations": 0
+      },
+      {
+       "ns": 29726,
+       "kind": "cycle_completed",
+       "replayed": 687,
+       "allocations": 0
+      },
+      {
+       "ns": 29455,
+       "kind": "cycle_completed",
+       "replayed": 681,
+       "allocations": 0
+      },
+      {
+       "ns": 29355,
+       "kind": "gap_declared",
+       "replayed": 0,
+       "allocations": 0
+      }
+     ],
+     "allocations_per_call": 0.0,
+     "gaps": 14,
+     "datagrams": 5862654
+    },
+    {
+     "latency_ns": {
+      "applied": {
+       "calls": 2259720,
+       "p50": 70,
+       "p99": 360,
+       "p99_9": 450,
+       "max": 17292
+      },
+      "duplicate": {
+       "calls": 2255332,
+       "p50": 20,
+       "p99": 30,
+       "p99_9": 90,
+       "max": 2404
+      },
+      "snapshot_ignored": {
+       "calls": 1328809,
+       "p50": 20,
+       "p99": 20,
+       "p99_9": 20,
+       "max": 14136
+      },
+      "recovering": {
+       "calls": 18767,
+       "p50": 50,
+       "p99": 360,
+       "p99_9": 601,
+       "max": 1653
+      },
+      "gap_declared": {
+       "calls": 14,
+       "p50": 27131,
+       "p99": 43542,
+       "p99_9": 43542,
+       "max": 43542
+      },
+      "cycle_completed": {
+       "calls": 12,
+       "p50": 28664,
+       "p99": 31309,
+       "p99_9": 31309,
+       "max": 31309
+      },
+      "all": {
+       "calls": 5862654,
+       "p50": 20,
+       "p99": 270,
+       "p99_9": 430,
+       "max": 43542
+      }
+     },
+     "busy_loop_max": 14387,
+     "calls_over_5us": {
+      "handler": 31,
+      "busy_loop": 10
+     },
+     "slowest_0_1_percent": {
+      "threshold_ns": 430,
+      "calls": 6733,
+      "applied": 6522,
+      "duplicate": 54,
+      "snapshot_ignored": 22,
+      "recovering": 109,
+      "gap_declared": 14,
+      "cycle_completed": 12,
+      "other": 0
+     },
+     "slowest_10": [
+      {
+       "ns": 43542,
+       "kind": "gap_declared",
+       "replayed": 0,
+       "allocations": 0
+      },
+      {
+       "ns": 40366,
+       "kind": "gap_declared",
+       "replayed": 0,
+       "allocations": 0
+      },
+      {
+       "ns": 36759,
+       "kind": "gap_declared",
+       "replayed": 0,
+       "allocations": 0
+      },
+      {
+       "ns": 31309,
+       "kind": "cycle_completed",
+       "replayed": 632,
+       "allocations": 0
+      },
+      {
+       "ns": 30547,
+       "kind": "cycle_completed",
+       "replayed": 681,
+       "allocations": 0
+      },
+      {
+       "ns": 29345,
+       "kind": "cycle_completed",
+       "replayed": 625,
+       "allocations": 0
+      },
+      {
+       "ns": 29315,
+       "kind": "gap_declared",
+       "replayed": 0,
+       "allocations": 0
+      },
+      {
+       "ns": 29195,
+       "kind": "cycle_completed",
+       "replayed": 684,
+       "allocations": 0
+      },
+      {
+       "ns": 29024,
+       "kind": "cycle_completed",
+       "replayed": 687,
+       "allocations": 0
+      },
+      {
+       "ns": 28914,
+       "kind": "gap_declared",
+       "replayed": 0,
+       "allocations": 0
+      }
+     ],
+     "allocations_per_call": 0.0,
+     "gaps": 14,
+     "datagrams": 5862654
+    }
+   ]
+  },
+  {
+   "key": "1-dense-table-walks",
+   "label": "Fix 1",
+   "change": "Table walks go through a dense list of the occupied slots.",
+   "runs": [
+    {
+     "latency_ns": {
+      "applied": {
+       "calls": 2259720,
+       "p50": 70,
+       "p99": 360,
+       "p99_9": 450,
+       "max": 15098
+      },
+      "duplicate": {
+       "calls": 2255332,
+       "p50": 20,
+       "p99": 30,
+       "p99_9": 90,
+       "max": 13906
+      },
+      "snapshot_ignored": {
+       "calls": 1328809,
+       "p50": 10,
+       "p99": 20,
+       "p99_9": 20,
+       "max": 2154
+      },
+      "recovering": {
+       "calls": 18767,
+       "p50": 50,
+       "p99": 320,
+       "p99_9": 611,
+       "max": 1813
+      },
+      "gap_declared": {
+       "calls": 14,
+       "p50": 1072,
+       "p99": 2254,
+       "p99_9": 2254,
+       "max": 2254
+      },
+      "cycle_completed": {
+       "calls": 12,
+       "p50": 20829,
+       "p99": 22692,
+       "p99_9": 22692,
+       "max": 22692
+      },
+      "all": {
+       "calls": 5862654,
+       "p50": 20,
+       "p99": 270,
+       "p99_9": 430,
+       "max": 22692
+      }
+     },
+     "busy_loop_max": 16080,
+     "calls_over_5us": {
+      "handler": 23,
+      "busy_loop": 14
+     },
+     "slowest_0_1_percent": {
+      "threshold_ns": 430,
+      "calls": 6932,
+      "applied": 6722,
+      "duplicate": 53,
+      "snapshot_ignored": 34,
+      "recovering": 97,
+      "gap_declared": 14,
+      "cycle_completed": 12,
+      "other": 0
+     },
+     "slowest_10": [
+      {
+       "ns": 22692,
+       "kind": "cycle_completed",
+       "replayed": 684,
+       "allocations": 0
+      },
+      {
+       "ns": 22412,
+       "kind": "cycle_completed",
+       "replayed": 681,
+       "allocations": 0
+      },
+      {
+       "ns": 22342,
+       "kind": "cycle_completed",
+       "replayed": 687,
+       "allocations": 0
+      },
+      {
+       "ns": 22111,
+       "kind": "cycle_completed",
+       "replayed": 679,
+       "allocations": 0
+      },
+      {
+       "ns": 21640,
+       "kind": "cycle_completed",
+       "replayed": 655,
+       "allocations": 0
+      },
+      {
+       "ns": 20829,
+       "kind": "cycle_completed",
+       "replayed": 632,
+       "allocations": 0
+      },
+      {
+       "ns": 20538,
+       "kind": "cycle_completed",
+       "replayed": 625,
+       "allocations": 0
+      },
+      {
+       "ns": 18795,
+       "kind": "cycle_completed",
+       "replayed": 577,
+       "allocations": 0
+      },
+      {
+       "ns": 17222,
+       "kind": "cycle_completed",
+       "replayed": 510,
+       "allocations": 0
+      },
+      {
+       "ns": 15920,
+       "kind": "cycle_completed",
+       "replayed": 469,
+       "allocations": 0
+      }
+     ],
+     "allocations_per_call": 0.0,
+     "gaps": 14,
+     "datagrams": 5862654
+    },
+    {
+     "latency_ns": {
+      "applied": {
+       "calls": 2259720,
+       "p50": 70,
+       "p99": 360,
+       "p99_9": 450,
+       "max": 29375
+      },
+      "duplicate": {
+       "calls": 2255332,
+       "p50": 20,
+       "p99": 30,
+       "p99_9": 90,
+       "max": 3276
+      },
+      "snapshot_ignored": {
+       "calls": 1328809,
+       "p50": 10,
+       "p99": 20,
+       "p99_9": 20,
+       "max": 2053
+      },
+      "recovering": {
+       "calls": 18767,
+       "p50": 50,
+       "p99": 350,
+       "p99_9": 701,
+       "max": 1362
+      },
+      "gap_declared": {
+       "calls": 14,
+       "p50": 1152,
+       "p99": 1663,
+       "p99_9": 1663,
+       "max": 1663
+      },
+      "cycle_completed": {
+       "calls": 12,
+       "p50": 21690,
+       "p99": 22953,
+       "p99_9": 22953,
+       "max": 22953
+      },
+      "all": {
+       "calls": 5862654,
+       "p50": 20,
+       "p99": 270,
+       "p99_9": 430,
+       "max": 29375
+      }
+     },
+     "busy_loop_max": 14036,
+     "calls_over_5us": {
+      "handler": 20,
+      "busy_loop": 15
+     },
+     "slowest_0_1_percent": {
+      "threshold_ns": 430,
+      "calls": 6937,
+      "applied": 6718,
+      "duplicate": 41,
+      "snapshot_ignored": 42,
+      "recovering": 110,
+      "gap_declared": 14,
+      "cycle_completed": 12,
+      "other": 0
+     },
+     "slowest_10": [
+      {
+       "ns": 29375,
+       "kind": "applied",
+       "replayed": 0,
+       "allocations": 0
+      },
+      {
+       "ns": 22953,
+       "kind": "cycle_completed",
+       "replayed": 625,
+       "allocations": 0
+      },
+      {
+       "ns": 22813,
+       "kind": "cycle_completed",
+       "replayed": 684,
+       "allocations": 0
+      },
+      {
+       "ns": 22552,
+       "kind": "cycle_completed",
+       "replayed": 687,
+       "allocations": 0
+      },
+      {
+       "ns": 22282,
+       "kind": "cycle_completed",
+       "replayed": 681,
+       "allocations": 0
+      },
+      {
+       "ns": 22171,
+       "kind": "cycle_completed",
+       "replayed": 679,
+       "allocations": 0
+      },
+      {
+       "ns": 21690,
+       "kind": "cycle_completed",
+       "replayed": 655,
+       "allocations": 0
+      },
+      {
+       "ns": 20909,
+       "kind": "cycle_completed",
+       "replayed": 632,
+       "allocations": 0
+      },
+      {
+       "ns": 19266,
+       "kind": "cycle_completed",
+       "replayed": 577,
+       "allocations": 0
+      },
+      {
+       "ns": 17162,
+       "kind": "cycle_completed",
+       "replayed": 510,
+       "allocations": 0
+      }
+     ],
+     "allocations_per_call": 0.0,
+     "gaps": 14,
+     "datagrams": 5862654
+    },
+    {
+     "latency_ns": {
+      "applied": {
+       "calls": 2259720,
+       "p50": 70,
+       "p99": 350,
+       "p99_9": 440,
+       "max": 23975
+      },
+      "duplicate": {
+       "calls": 2255332,
+       "p50": 20,
+       "p99": 30,
+       "p99_9": 90,
+       "max": 15068
+      },
+      "snapshot_ignored": {
+       "calls": 1328809,
+       "p50": 10,
+       "p99": 20,
+       "p99_9": 20,
+       "max": 14637
+      },
+      "recovering": {
+       "calls": 18767,
+       "p50": 50,
+       "p99": 370,
+       "p99_9": 621,
+       "max": 1843
+      },
+      "gap_declared": {
+       "calls": 14,
+       "p50": 1372,
+       "p99": 2083,
+       "p99_9": 2083,
+       "max": 2083
+      },
+      "cycle_completed": {
+       "calls": 12,
+       "p50": 21921,
+       "p99": 22963,
+       "p99_9": 22963,
+       "max": 22963
+      },
+      "all": {
+       "calls": 5862654,
+       "p50": 20,
+       "p99": 270,
+       "p99_9": 430,
+       "max": 23975
+      }
+     },
+     "busy_loop_max": 14457,
+     "calls_over_5us": {
+      "handler": 20,
+      "busy_loop": 10
+     },
+     "slowest_0_1_percent": {
+      "threshold_ns": 430,
+      "calls": 6340,
+      "applied": 6115,
+      "duplicate": 48,
+      "snapshot_ignored": 35,
+      "recovering": 116,
+      "gap_declared": 14,
+      "cycle_completed": 12,
+      "other": 0
+     },
+     "slowest_10": [
+      {
+       "ns": 23975,
+       "kind": "applied",
+       "replayed": 0,
+       "allocations": 0
+      },
+      {
+       "ns": 22963,
+       "kind": "cycle_completed",
+       "replayed": 684,
+       "allocations": 0
+      },
+      {
+       "ns": 22863,
+       "kind": "cycle_completed",
+       "replayed": 687,
+       "allocations": 0
+      },
+      {
+       "ns": 22742,
+       "kind": "cycle_completed",
+       "replayed": 681,
+       "allocations": 0
+      },
+      {
+       "ns": 22552,
+       "kind": "cycle_completed",
+       "replayed": 679,
+       "allocations": 0
+      },
+      {
+       "ns": 22211,
+       "kind": "cycle_completed",
+       "replayed": 625,
+       "allocations": 0
+      },
+      {
+       "ns": 21921,
+       "kind": "cycle_completed",
+       "replayed": 655,
+       "allocations": 0
+      },
+      {
+       "ns": 21270,
+       "kind": "cycle_completed",
+       "replayed": 632,
+       "allocations": 0
+      },
+      {
+       "ns": 19336,
+       "kind": "cycle_completed",
+       "replayed": 577,
+       "allocations": 0
+      },
+      {
+       "ns": 18004,
+       "kind": "cycle_completed",
+       "replayed": 510,
+       "allocations": 0
+      }
+     ],
+     "allocations_per_call": 0.0,
+     "gaps": 14,
+     "datagrams": 5862654
+    }
+   ]
+  }
+ ],
+ "table_test": {
+  "4096": {
+   "gap_declared": 26219,
+   "cycle_completed": 27942
+  },
+  "256": {
+   "gap_declared": 2705,
+   "cycle_completed": 22232
+  }
+ },
+ "warm_test": {
+  "all": {
+   "p50": 20,
+   "p99": 90,
+   "p99_9": 110
+  }
+ },
+ "call_before": {
+  "cold": {
+   "applied": {
+    "calls": 3185,
+    "p50": 80.0,
+    "p90": 100.0,
+    "p99": 120.0,
+    "p99_9": 160.0
+   },
+   "duplicate": {
+    "calls": 1592549,
+    "p50": 70.0,
+    "p90": 80.0,
+    "p99": 130.0,
+    "p99_9": 270.0
+   },
+   "snapshot_ignored": {
+    "calls": 663986,
+    "p50": 150.0,
+    "p90": 310.0,
+    "p99": 420.0,
+    "p99_9": 470.0
+   }
+  },
+  "warm": {
+   "applied": {
+    "calls": 3185,
+    "p50": 80.0,
+    "p90": 100.0,
+    "p99": 110.0,
+    "p99_9": 130.0
+   },
+   "duplicate": {
+    "calls": 1592549,
+    "p50": 70.0,
+    "p90": 80.0,
+    "p99": 90.0,
+    "p99_9": 110.0
+   },
+   "snapshot_ignored": {
+    "calls": 663986,
+    "p50": 70.0,
+    "p90": 80.0,
+    "p99": 100.0,
+    "p99_9": 110.0
+   }
+  }
+ }
+}

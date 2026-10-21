@@ -12,6 +12,8 @@ const STATUS_LABELS: Record<NonNullable<ResearchPaper["status"]>, string> = {
   published:     "Published",
   preprint:      "Preprint",
   "under-review": "Under Review",
+  "in-design":    "In design",
+  planned:        "Planned",
 };
 
 export function PaperCard({ paper, index }: Props) {
@@ -21,12 +23,7 @@ export function PaperCard({ paper, index }: Props) {
     <article
       ref={ref}
       className={styles.card}
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? "translateY(0)" : "translateY(24px)",
-        transition: "all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
-        transitionDelay: `${index * 80}ms`,
-      }}
+      style={{ opacity: isVisible ? 1 : 0, transition: "opacity 0.5s", transitionDelay: `${index * 80}ms` }}
     >
       {/* Status badge */}
       {paper.status && (
@@ -37,7 +34,7 @@ export function PaperCard({ paper, index }: Props) {
 
       {/* Award */}
       {paper.award && (
-        <div className={styles.award}>🏆 {paper.award}</div>
+        <div className={styles.award}>{paper.award}</div>
       )}
 
       {/* Title */}
@@ -56,7 +53,7 @@ export function PaperCard({ paper, index }: Props) {
       </p>
 
       {/* Venue + year */}
-      <p className={styles.venue}>{paper.venue} · {paper.year}</p>
+      {paper.venue && <p className={styles.venue}>{paper.venue} · {paper.year}</p>}
 
       {/* Abstract */}
       <p className={styles.abstract}>{paper.abstract}</p>
@@ -78,9 +75,9 @@ export function PaperCard({ paper, index }: Props) {
               href={paper.pdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${styles.linkBtn} ${styles.linkBtnPdf}`}
+              className={styles.linkBtnPdf}
             >
-              📄 PDF
+              PDF
             </a>
           )}
           {paper.arxivUrl && (

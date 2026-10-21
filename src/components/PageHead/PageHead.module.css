@@ -1,0 +1,11 @@
+.head {
+  composes: column from "../../styles/paper.module.css";
+  padding-top: clamp(40px, 8vh, 110px);
+}
+
+.title {
+  composes: pageTitle from "../../styles/paper.module.css";
+  margin: 10px 0 clamp(16px, 2vw, 26px);
+}
+
+.lead { composes: lead from "../../styles/paper.module.css"; }

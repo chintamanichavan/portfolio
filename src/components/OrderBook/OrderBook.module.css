@@ -1,9 +1,9 @@
 .root {
-  background: #0c0c0f;
+  background: var(--night);
   border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 16px;
+  border-radius: 0;
   overflow: hidden;
-  font-family: "DM Mono", "Fira Code", monospace;
+  font-family: var(--mono);
 }
 
 /* ── Status bar ── */
@@ -22,6 +22,20 @@
 .statusRight { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 
 /* Circuit breaker badge */
+.simBadge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 5px 10px;
+  border-radius: 0;
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.55);
+  border: 1px dashed rgba(255,255,255,0.18);
+  cursor: help;
+}
+
 .circuitBadge {
   display: inline-flex;
   align-items: center;
@@ -30,7 +44,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   padding: 5px 12px;
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 .circuit_NORMAL   { background: rgba(74,222,128,0.1);  color: #4ade80; border: 1px solid rgba(74,222,128,0.25); }
@@ -51,7 +65,7 @@
 
 .runBtn {
   background: #E8520A; color: #fff; border: none;
-  padding: 8px 18px; border-radius: 999px;
+  padding: 8px 18px; border-radius: 0;
   font-size: 0.78rem; font-weight: 600; font-family: inherit;
   cursor: pointer; transition: background 0.2s, transform 0.15s;
   flex-shrink: 0;

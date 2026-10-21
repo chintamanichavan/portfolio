@@ -1,0 +1,125 @@
+/*
+ * Shared pieces of the "working paper" look. Other modules pull these in
+ * with `composes`, so the type scale and the plate style live in one place.
+ */
+
+.column {
+  max-width: 1180px;
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+
+.eyebrow {
+  font: 500 12px/1.6 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--soft);
+}
+
+.pageTitle {
+  font: 400 clamp(2.8rem, 6.6vw, 6.6rem) / 0.95 var(--serif);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.lead {
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.heading {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+  font: 400 clamp(1.7rem, 3vw, 2.6rem) / 1.05 var(--serif);
+  color: var(--ink);
+}
+
+.subheading {
+  font: 400 clamp(1.3rem, 1.9vw, 1.7rem) / 1.1 var(--serif);
+  color: var(--ink);
+}
+
+.label {
+  font: 500 11px/1.6 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.note {
+  font: 400 12px/1.6 var(--mono);
+  color: var(--soft);
+}
+
+.body {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--soft);
+}
+
+.tag {
+  display: inline-block;
+  padding: 5px 8px;
+  border: 1px solid currentColor;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+/* Like a tag, but keeps the text as written: for tech names such as std::map. */
+.chip {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid var(--ink);
+  font: 400 12px/1.2 var(--mono);
+  color: var(--ink);
+}
+
+.plate {
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+
+.lift:hover {
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: translate(-3px, -3px);
+}
+
+.button {
+  display: inline-block;
+  padding: 11px 16px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 12px/1 var(--mono);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.buttonSolid {
+  composes: button;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.buttonSolid:hover {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
+.crumbs {
+  display: flex;
+  gap: 8px;
+  font: 500 12px/1.6 var(--mono);
+  color: var(--soft);
+}
+
+.crumbs a:hover { color: var(--signal); }

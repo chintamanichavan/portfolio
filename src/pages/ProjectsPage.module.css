@@ -1,20 +1,14 @@
 .section {
-  padding: 80px 48px;
-  max-width: 1300px;
-  margin: 0 auto;
+  composes: column from "../styles/paper.module.css";
+  margin-top: clamp(48px, 7vw, 100px);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: clamp(24px, 3vw, 44px);
 }
 
-@media (max-width: 900px) {
-  .section { padding: 60px 24px; }
+@media (max-width: 760px) {
   .grid { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 600px) {
-  .section { padding: 48px 16px; }
 }

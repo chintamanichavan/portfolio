@@ -1,19 +1,10 @@
 .section {
-  padding: 80px 48px;
-  max-width: 900px;
-  margin: 0 auto;
+  composes: column from "../styles/paper.module.css";
+  max-width: 980px;
+  margin-top: clamp(48px, 7vw, 100px);
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-}
-
-@media (max-width: 768px) {
-  .section { padding: 60px 20px; }
-}
-
-@media (max-width: 600px) {
-  .section { padding: 48px 16px; }
 }

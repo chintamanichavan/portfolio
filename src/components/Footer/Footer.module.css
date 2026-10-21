@@ -1,9 +1,13 @@
+/* Closes the console block that Contact opens; bleeds under the rail. */
 .footer {
-  text-align: center;
-  padding: 20px;
+  margin-left: calc(-1 * var(--rail));
+  padding: 18px var(--pad) 28px calc(var(--rail) + var(--pad));
+  background: var(--night);
 }
 
 .copyright {
-  color: var(--color-gray-400);
-  font-size: 0.82rem;
+  padding-top: 18px;
+  border-top: 1px solid rgba(223, 230, 255, 0.2);
+  font: 400 12px var(--mono);
+  color: #8f9bc4;
 }

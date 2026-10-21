@@ -11,7 +11,7 @@ export function ProjectsPage() {
       <section className={styles.section}>
         <SectionHeader
           title="All Projects"
-          subtitle={`${ENGINEERING_PROJECTS.length} things built and shipped.`}
+          subtitle="Each one says what is done and what is not."
         />
         <div className={styles.grid}>
           {ENGINEERING_PROJECTS.map((project, i) => (

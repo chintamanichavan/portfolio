@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useReveal } from "../../hooks";
 import type { EngineeringProject } from "../../types";
@@ -11,45 +10,17 @@ interface Props {
 
 export function EngineeringProjectCard({ project, index }: Props) {
   const { ref, isVisible } = useReveal();
-  const [hovered, setHovered] = useState(false);
 
   return (
     <article
       ref={ref}
-      className={`${styles.card} ${hovered ? styles.hovered : ""}`}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible
-          ? hovered ? "translateY(-6px)" : "translateY(0)"
-          : "translateY(30px)",
-        transitionDelay: `${index * 100}ms`,
-      }}
+      className={styles.card}
+      style={{ opacity: isVisible ? 1 : 0, transitionDelay: `${index * 100}ms` }}
     >
-      {/* Accent bar */}
-      <div className={styles.accent} />
+      {project.year && <span className={styles.yearBadge}>{project.year}</span>}
 
-      {/* macOS dots */}
-      <div className={styles.dots}>
-        <span className={styles.dotRed} />
-        <span className={styles.dotYellow} />
-        <span className={styles.dotGreen} />
-      </div>
-
-      {/* Year badge */}
-      {project.year && (
-        <span className={styles.yearBadge}>{project.year}</span>
-      )}
-
-      {/* Header */}
-      <div className={styles.header}>
-        <div className={styles.icon}>{project.icon}</div>
-        <div>
-          <h3 className={styles.title}>{project.title}</h3>
-          <span className={styles.subtitle}>{project.subtitle}</span>
-        </div>
-      </div>
+      <span className={styles.subtitle}>{project.subtitle}</span>
+      <h3 className={styles.title}>{project.title}</h3>
 
       {/* Description */}
       <p className={styles.description}>{project.description}</p>
@@ -75,17 +46,17 @@ export function EngineeringProjectCard({ project, index }: Props) {
         <div className={styles.actions}>
           {project.liveUrl && (
             project.liveUrl.startsWith("/") ? (
-              <Link to={project.liveUrl} className={`${styles.actionBtn} ${styles.actionBtnPrimary}`}>
-                View Live
+              <Link to={project.liveUrl} className={styles.actionBtnPrimary}>
+                Read the write-up →
               </Link>
             ) : (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${styles.actionBtn} ${styles.actionBtnPrimary}`}
+                className={styles.actionBtnPrimary}
               >
-                View Live
+                Read the write-up →
               </a>
             )
           )}
@@ -94,7 +65,7 @@ export function EngineeringProjectCard({ project, index }: Props) {
               href={project.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${styles.actionBtn} ${styles.actionBtnOutline}`}
+              className={styles.actionBtn}
             >
               Source
             </a>

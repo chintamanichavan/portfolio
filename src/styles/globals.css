@@ -4,35 +4,52 @@
  * CSS Modules and inline styles share the same visual language.
  */
 
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap");
 
 :root {
-  /* ─── Colour ─── */
-  --color-orange:       #E8520A;
+  /* ─── Paper palette ─── */
+  --paper:  #f3f5fa;
+  --grid:   rgba(24, 48, 120, 0.07);
+  --ink:    #0f1b3d;
+  --soft:   #5b678a;
+  --signal: #E8520A;
+  --night:  #0a1024;
+
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --mono:  "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Width of the axis rail on the left edge, and the page gutter. */
+  --rail: clamp(0px, 7vw, 96px);
+  --pad:  clamp(20px, 4vw, 56px);
+
+  /* ─── Older names, mapped onto the paper palette ─── */
+  --color-orange:       var(--signal);
   --color-orange-light: #F97316;
   --color-orange-dark:  #C2410C;
-  --color-orange-glow:  #FFF3EB;
+  --color-orange-glow:  #fdeee4;
 
-  --color-white:   #FFFFFF;
-  --color-gray-100: #F5F5F5;
-  --color-gray-200: #E8E8E8;
-  --color-gray-400: #999999;
-  --color-gray-600: #555555;
-  --color-gray-900: #1A1A1A;
+  --color-white:    #FFFFFF;
+  --color-gray-100: #e9edf6;
+  --color-gray-200: #d3d9e8;
+  --color-gray-400: #8a93ad;
+  --color-gray-600: var(--soft);
+  --color-gray-900: var(--ink);
 
-  /* ─── Typography ─── */
-  --font-heading: "Outfit", sans-serif;
+  --font-heading: var(--serif);
   --font-body:    "DM Sans", sans-serif;
 
-  /* ─── Radius ─── */
-  --radius-sm:   12px;
-  --radius-md:   20px;
-  --radius-lg:   32px;
-  --radius-full: 9999px;
+  --radius-sm:   0;
+  --radius-md:   0;
+  --radius-lg:   0;
+  --radius-full: 0;
 
-  /* ─── Shadow ─── */
-  --shadow-card:       0 4px 20px rgba(0, 0, 0, 0.06);
-  --shadow-card-hover: 0 16px 48px rgba(0, 0, 0, 0.13);
+  --shadow-card:       none;
+  --shadow-card-hover: 6px 6px 0 var(--ink);
+}
+
+@media (max-width: 860px) {
+  :root { --rail: 0px; }
 }
 
 /* ─── Reset ─── */
@@ -52,14 +69,19 @@ html {
 
 body {
   font-family: var(--font-body);
-  color: var(--color-gray-900);
-  background: var(--color-white);
+  color: var(--ink);
+  /* Drafting-paper grid. */
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--paper);
   overflow-x: hidden;
   line-height: 1.6;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
+  font-weight: 400;
   line-height: 1.1;
 }
 
