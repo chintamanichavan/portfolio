@@ -5,7 +5,8 @@ services:
     container_name: portfolio
     restart: unless-stopped
     ports:
-      - "5174:80"
+      # Only this machine can reach plain HTTP; the tailnet gets HTTPS via tailscale serve.
+      - "127.0.0.1:5174:80"
     # The public internet reaches this container through the Cloudflare
     # Tunnel, so it is locked down: nothing on its disk can change, it has
     # only the powers nginx needs, and it cannot gain more.
