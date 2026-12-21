@@ -26,10 +26,10 @@
 .title {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(3.1rem, 7.6vw, 8.4rem);
-  line-height: 0.93;
+  font-size: clamp(2.7rem, 5vw, 5.6rem);
+  line-height: 0.98;
   letter-spacing: -0.02em;
-  max-width: 11ch;
+  max-width: 13ch;
 }
 
 /* The two halves arrive one after the other, as the film's first session opens and fills. */

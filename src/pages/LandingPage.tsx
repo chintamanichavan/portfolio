@@ -29,7 +29,7 @@ export function LandingPage() {
       <section className={styles.hero}>
         <div>
           <h1 className={styles.title}>
-            <span>Fast systems,</span> <em>kept running<b key={sessions} className={sessions ? styles.beat : undefined}>.</b></em>
+            <span>I run trading systems.</span> <em>Now I’m learning to build them in&nbsp;C++<b key={sessions} className={sessions ? styles.beat : undefined}>.</b></em>
           </h1>
           <p className={styles.byline}>
             {SITE_CONFIG.name} <span>·</span> {SITE_CONFIG.title}
@@ -39,9 +39,8 @@ export function LandingPage() {
         <figure className={styles.lead}>
           <OrderBookFilm onSession={nextSession} />
           <figcaption>
-            <b>Fig. 1</b> Fast: my order matching engine answers 99.9% of calls within about 310 ns.
-            Kept running: as one trading session ends, the next one opens in front. Recorded
-            from the engine on simulated orders; buyers are navy, sellers orange.
+            <b>Fig. 1</b> My practice matching engine, recorded on simulated orders. Buyers are
+            navy, sellers are orange. As one session ends, the next one opens.
           </figcaption>
         </figure>
       </section>
