@@ -51,7 +51,7 @@ export const EXPERIENCE: Job[] = [
     place: "Rochester, NY",
     dates: "May 2021 – Mar 2022",
     points: [
-      "Automated builds and Docker deployments for a kiosk web app",
+      "Automated workflows for a kiosk web app in Python, PowerShell and Bash",
       "A build script that shortened release downtime from 15 minutes to 30 seconds",
     ],
   },
