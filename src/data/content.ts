@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
   name: "Chintamani Chavan",
   title: "Senior DevOps Engineer · Chicago",
   tagline:
-    "I keep live trading systems running, and build C++ systems to find out where the time goes.",
+    "I run live trading systems in Chicago, and build my own in C++ to learn what makes them fast.",
   email: "chintamani.chavan07@gmail.com",
   copyright: `© ${new Date().getFullYear()} Chintamani Chavan. All rights reserved.`,
 } as const;

@@ -2,8 +2,8 @@ import { useEffect, useRef } from "react";
 import styles from "./Rail.module.css";
 
 /**
- * The site's axis: a scale down the left edge, from "predict" at the
- * top to "measure" at the bottom. The marker follows scroll progress.
+ * The site's axis: a scale down the left edge, from "build" at the
+ * top to "run" at the bottom. The marker follows scroll progress.
  */
 export function Rail() {
   const ref = useRef<HTMLDivElement>(null);
@@ -28,9 +28,9 @@ export function Rail() {
 
   return (
     <div className={styles.rail} ref={ref} aria-hidden="true">
-      <span>predict</span>
+      <span>build</span>
       <i className={styles.marker} />
-      <span>measure</span>
+      <span>run</span>
     </div>
   );
 }

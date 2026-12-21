@@ -1,7 +1,7 @@
-import { useEffect, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Contact } from "../components";
-import { SignalSearch } from "../components/SignalSearch";
+import { OrderBookFilm } from "../components/OrderBookFilm";
 import { ENGINEERING_PROJECTS, EXPERIENCE, SITE_CONFIG } from "../data/content";
 import { ArbitrationFigure, KeptReturnFigure, OrderBookFigure } from "./LandingFigures";
 import styles from "./LandingPage.module.css";
@@ -15,6 +15,8 @@ const PLATES: { id: string; figure: ReactNode }[] = [
 
 export function LandingPage() {
   const { hash } = useLocation();
+  const [sessions, setSessions] = useState(0);  // how many times the film has started over
+  const nextSession = useCallback(() => setSessions((n) => n + 1), []);
 
   // Arriving from another page at /#experience: the browser looked for the
   // section before it was on the page, so go to it now.
@@ -27,7 +29,7 @@ export function LandingPage() {
       <section className={styles.hero}>
         <div>
           <h1 className={styles.title}>
-            Predict, <em>then measure<b>.</b></em>
+            <span>Fast systems,</span> <em>kept running<b key={sessions} className={sessions ? styles.beat : undefined}>.</b></em>
           </h1>
           <p className={styles.byline}>
             {SITE_CONFIG.name} <span>·</span> {SITE_CONFIG.title}
@@ -35,11 +37,11 @@ export function LandingPage() {
           <p className={styles.pitch}>{SITE_CONFIG.tagline}</p>
         </div>
         <figure className={styles.lead}>
-          <SignalSearch />
+          <OrderBookFilm onSession={nextSession} />
           <figcaption>
-            <b>Fig. 1</b> Your browser is testing 400 trading signals on simulated market data.
-            One is real. The dashed curve is what luck alone would give; only a signal past the
-            solid line counts as found.
+            <b>Fig. 1</b> Fast: my order matching engine answers 99.9% of calls within about 310 ns.
+            Kept running: as one trading session ends, the next one opens in front. Recorded
+            from the engine on simulated orders; buyers are navy, sellers orange.
           </figcaption>
         </figure>
       </section>

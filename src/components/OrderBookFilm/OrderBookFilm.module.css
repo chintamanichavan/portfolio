@@ -1,0 +1,33 @@
+/* Plain paper under the middle, so the grid does not show through the blocks. */
+.frame {
+  position: relative;
+  background: radial-gradient(ellipse closest-side, var(--paper) 82%, transparent);
+}
+
+/* The film is shot on white. Multiplied, the white takes the paper's colour; the
+   lift and the faded edges keep the floor's faint shading from ending in a box. */
+.film {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: brightness(1.07);
+  mask-image:
+    linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(transparent, #000 8%, #000 93%, transparent);
+  mask-composite: intersect;
+}
+
+.toggle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 4px 0 4px 12px;
+  border: none;
+  background: none;
+  font: 500 12px/1.5 var(--mono);
+  color: var(--signal);
+  cursor: pointer;
+}
+
+.toggle:hover { text-decoration: underline; text-underline-offset: 4px; }

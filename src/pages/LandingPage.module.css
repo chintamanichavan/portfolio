@@ -30,11 +30,14 @@
   line-height: 0.93;
   letter-spacing: -0.02em;
   max-width: 11ch;
-  animation: settle 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.title em { display: block; font-style: italic; }
-.title b  { font-weight: 400; color: var(--signal); }
+/* The two halves arrive one after the other, as the film's first session opens and fills. */
+.title span, .title em { display: block; animation: settle 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.title em { font-style: italic; animation-delay: 0.7s; }
+.title b  { display: inline-block; font-weight: 400; color: var(--signal); }
+/* The full stop beats once as each new session opens. */
+.title .beat { transform-origin: 50% 82%; animation: beat 0.7s ease-out; }
 
 .byline {
   margin-top: clamp(20px, 3vw, 36px);
@@ -169,10 +172,11 @@
 /* ─── Motion ─── */
 
 @keyframes settle  { from { opacity: 0; transform: translateY(18px); } }
+@keyframes beat { 30% { transform: scale(1.9); } }
 @keyframes breathe { to { transform: scaleX(0.72); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .title,
+  .title span, .title em, .title .beat,
   .plateCard:hover .bid, .plateCard:hover .ask { animation: none; }
 }
 
