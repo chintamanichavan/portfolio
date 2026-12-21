@@ -29,7 +29,7 @@ export function LandingPage() {
       <section className={styles.hero}>
         <div>
           <h1 className={styles.title}>
-            <span>I run trading systems.</span> <em>Now I’m learning to build them in&nbsp;C++<b key={sessions} className={sessions ? styles.beat : undefined}>.</b></em>
+            <span>I run</span> <em>trading systems<b key={sessions} className={sessions ? styles.beat : undefined}>.</b></em>
           </h1>
           <p className={styles.byline}>
             {SITE_CONFIG.name} <span>·</span> {SITE_CONFIG.title}
@@ -38,7 +38,7 @@ export function LandingPage() {
         <figure className={styles.lead}>
           <OrderBookFilm onSession={nextSession} />
           <figcaption>
-            <b>Fig. 1</b> My practice matching engine, recorded on simulated orders. Buyers are
+            <b>Fig. 1</b> My practice matching engine in C++, recorded on simulated orders. Buyers are
             navy, sellers are orange. As one session ends, the next one opens.
           </figcaption>
         </figure>
