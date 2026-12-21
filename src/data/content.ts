@@ -61,10 +61,10 @@ export const PROJECTS: Project[] = [
     id: "applied-research",
     icon: "🔬",
     title: "Applied Research",
-    subtitle: "PhD · AI/ML",
+    subtitle: "AI/ML",
     description:
-      "Pursuing a PhD in AI/ML — from theoretical foundations to production systems that make research tangible and impactful.",
-    tags: ["AI/ML", "PhD", "Deep Learning", "Systems"],
+      "Research in AI/ML — from theoretical foundations to production systems that make research tangible and impactful.",
+    tags: ["AI/ML", "Deep Learning", "Systems"],
     href: "/research",
   },
   {
@@ -90,7 +90,6 @@ export const PROJECTS: Project[] = [
 ];
 
 export const METRICS: Metric[] = [
-  { icon: "🎓", value: "PhD",  label: "Researcher in Progress" },
   { icon: "👤", value: "5",    label: "Years in Industry" },
   { icon: "🚀", value: "3",    label: "Projects in Progress" },
   { icon: "📄", value: "Soon", label: "Publications" },

@@ -24,9 +24,9 @@ const FAQ: { keywords: string[]; answer: string }[] = [
       "Chintamani is a senior DevOps engineer in Chicago with more than 4 years at trading firms. He keeps order-execution systems running through the trading day and builds automation in Python, Java and C++. Outside work he builds low-latency C++ systems. The Experience section on the home page has the details.",
   },
   {
-    keywords: ["phd", "research", "studying", "degree", "university", "academia", "academic"],
+    keywords: ["degree", "university", "education", "school", "college", "master"],
     answer:
-      "Alongside work, Chintamani is doing a part-time PhD in AI/ML. The Research page lists the papers he is working toward. None is published yet.",
+      "Chintamani has a master's in Networking and Systems Administration from Rochester Institute of Technology and a bachelor's in Computer Science from the University of Mumbai.",
   },
   {
     keywords: ["project", "built", "build", "portfolio", "system", "demo", "made", "create"],
@@ -54,7 +54,7 @@ const FAQ: { keywords: string[]; answer: string }[] = [
       "GitHub and LinkedIn are linked at the bottom of every page.",
   },
   {
-    keywords: ["publication", "paper", "publish", "paper", "preprint", "arxiv", "journal", "conference"],
+    keywords: ["research", "publication", "paper", "publish", "preprint", "arxiv", "journal", "conference"],
     answer:
       "Nothing is published yet. He is working toward three papers: a conformal loss guarantee for trades, whether learning agents build a realistic market, and how much message loss a leaderless swarm can take. The Research page has the details.",
   },

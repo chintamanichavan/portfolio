@@ -37,14 +37,6 @@ const POSTS: Post[] = [
     readTime: "5 min read",
   },
   {
-    id: "4",
-    title: "From Grad Student to Engineer: What Academia Gets Wrong About Systems",
-    excerpt: "Two years into a PhD after 5 years in industry. The gap between research code and production code is wider than most papers admit.",
-    tag: "Research",
-    date: "Feb 2025",
-    readTime: "7 min read",
-  },
-  {
     id: "5",
     title: "Variational Quantum Algorithms on NISQ Hardware: Honest Notes",
     excerpt: "VQE and QAOA look elegant on a whiteboard. On actual NISQ devices, noise changes everything. Here's what the literature undersells.",

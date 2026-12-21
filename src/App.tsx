@@ -7,7 +7,7 @@
 
 import { Routes, Route } from "react-router-dom";
 import { Navbar, Footer, ChatBot, Rail } from "./components";
-import { LandingPage, ProjectsPage, ResearchPage, FeedHandlerPage, QuantumPage, MatchingEnginePage, MatchingEngineDesignDoc, SignalReplicationPage, LatencyStudyPage } from "./pages";
+import { LandingPage, ProjectsPage, ResearchPage, FeedHandlerPage, MatchingEnginePage, MatchingEngineDesignDoc, SignalReplicationPage, LatencyStudyPage } from "./pages";
 import styles from "./App.module.css";
 
 export default function App() {
@@ -20,7 +20,6 @@ export default function App() {
           <Route path="/"         element={<LandingPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/research" element={<ResearchPage />} />
-          <Route path="/quantum"                      element={<QuantumPage />} />
           <Route path="/projects/order-matching-engine"        element={<MatchingEnginePage />} />
           <Route path="/projects/market-data-feed-handler"    element={<FeedHandlerPage />} />
           <Route path="/projects/trading-signal-replication"   element={<SignalReplicationPage />} />

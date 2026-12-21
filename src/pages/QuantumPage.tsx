@@ -39,7 +39,7 @@ export function QuantumPage() {
               <span>Quantum Computing</span>
             </div>
             <div className={styles.heroMeta}>
-              <span className={styles.tag}>PhD Research</span>
+              <span className={styles.tag}>Research</span>
               <span className={styles.tag}>NISQ · Beyond</span>
               <span className={styles.tagStatus}>Active</span>
             </div>
@@ -88,7 +88,7 @@ export function QuantumPage() {
           <div className={styles.pubBanner}>
             <div>
               <h3 className={styles.pubTitle}>Publications & Preprints</h3>
-              <p className={styles.pubSub}>Peer-reviewed work and arXiv preprints from ongoing PhD research.</p>
+              <p className={styles.pubSub}>Papers in progress. None is published yet.</p>
             </div>
             <a href="/research" className={styles.pubCta}>View Research →</a>
           </div>
