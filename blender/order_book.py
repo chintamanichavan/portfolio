@@ -35,6 +35,8 @@ WIDTH, HEIGHT = 1040, 760
 TICK, ROW = 0.42, 0.50   # spacing between blocks
 BLOCK, DEPTH = 0.36, 0.42
 TALLEST = 2.7
+LINE = 0.016             # width of the floor lines
+WIDER = 40               # squares of floor beyond the book, enough to fill the picture
 MOST = max(q for r in ROWS for _, q in r["bids"] + r["asks"])
 
 
@@ -78,6 +80,30 @@ for _ in range((VISIBLE + 1) * (4 * SIDE + 2)):
     pool.append(o)
 
 
+def floor_grid():
+    """Drafting lines on the floor, one square per price and moment. The lines
+    across move back with the rows, so the blocks look carried by the floor."""
+    ink = bpy.data.materials.new("line")
+    ink.use_nodes = True
+    glow = ink.node_tree.nodes.new("ShaderNodeEmission")
+    glow.inputs["Color"].default_value = linear("#cbd4ea")
+    out = ink.node_tree.nodes["Material Output"]
+    ink.node_tree.links.new(glow.outputs["Emission"], out.inputs["Surface"])
+
+    wide, near, far = (SIDE + WIDER) * TICK, -9 * ROW, (VISIBLE + WIDER) * ROW
+    def line(name, size, at):
+        bpy.ops.mesh.primitive_plane_add(size=1, location=at)
+        o = bpy.context.object
+        o.name, o.scale = name, (*size, 1)
+        o.data.materials.append(ink)
+        o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
+        return o
+    for i in range(-SIDE - WIDER, SIDE + WIDER + 1):
+        line("price", (LINE, far - near), ((i + 0.5) * TICK, (near + far) / 2, 0.002))
+    return [(j, line("moment", (2 * wide, LINE), (0, j * ROW, 0.002)))
+            for j in range(-9, VISIBLE + WIDER)]
+
+
 def ease(x):
     x = min(max(x, 0), 1)
     return x * x * (3 - 2 * x)
@@ -87,6 +113,8 @@ def pose(frame):
     """Stands the blocks where they are at this frame of the loop."""
     now = frame / FRAMES_PER_ROW
     newest = math.floor(now)
+    for j, moment in moments:
+        moment.location.y = (j + now - newest + 0.5) * ROW
     used = 0
     for back in range(VISIBLE + 1):
         age = now - newest + back                         # rows since this one appeared
@@ -111,6 +139,7 @@ def pose(frame):
 bpy.ops.mesh.primitive_plane_add(size=200)
 floor = bpy.context.object
 floor.is_shadow_catcher = True
+moments = floor_grid()
 
 world = bpy.data.worlds.new("sky")
 scene.world = world

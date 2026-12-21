@@ -1,20 +1,19 @@
-/* Plain paper under the middle, so the grid does not show through the blocks. */
+/* Plain paper under the middle, so the page grid does not show through the blocks;
+   the film has its own floor grid, and its faded edges hand over to the page. */
 .frame {
   position: relative;
   background: radial-gradient(ellipse closest-side, var(--paper) 82%, transparent);
 }
 
-/* The film is shot on white. Multiplied, the white takes the paper's colour; the
-   lift and the faded edges keep the floor's faint shading from ending in a box. */
+/* The film is shot on white: multiplied, the white takes the paper's colour. */
 .film {
   display: block;
   width: 100%;
   height: auto;
   mix-blend-mode: multiply;
-  filter: brightness(1.07);
   mask-image:
-    linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent),
-    linear-gradient(transparent, #000 8%, #000 93%, transparent);
+    linear-gradient(90deg, transparent, #000 9%, #000 93%, transparent),
+    linear-gradient(transparent, #000 14%, #000 88%, transparent);
   mask-composite: intersect;
 }
 
