@@ -40,6 +40,7 @@
 .title .beat { transform-origin: 50% 82%; animation: beat 0.7s ease-out; }
 
 .byline {
+  max-width: 40ch;  /* wraps, rather than taking width from the film */
   margin-top: clamp(20px, 3vw, 36px);
   font: 500 13px/1.5 var(--mono);
   color: var(--soft);
