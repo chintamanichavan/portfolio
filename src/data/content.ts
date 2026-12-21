@@ -7,21 +7,53 @@
  *  - Let non-engineers edit content in one predictable file
  */
 
-import type { NavLink, Project, Metric, SocialLink, EngineeringProject, ResearchPaper } from "../types";
+import type { NavLink, Project, Metric, SocialLink, EngineeringProject, Job, ResearchPaper } from "../types";
 
 export const SITE_CONFIG = {
   name: "Chintamani Chavan",
-  title: "PhD Researcher · Applied Scientist",
+  title: "Systems Engineer · Chicago",
   tagline:
-    "Pursuing a PhD in AI/ML and building production systems that put research into practice.",
-  email: "hello@chintamani.dev",
+    "I keep live trading systems running, and build C++ systems to find out where the time goes.",
+  email: "chintamani.chavan07@gmail.com",
   copyright: `© ${new Date().getFullYear()} Chintamani Chavan. All rights reserved.`,
 } as const;
 
 export const NAV_LINKS: NavLink[] = [
-  { label: "Projects",         href: "/projects" },
-  { label: "Applied Research", href: "/research" },
-  { label: "Blog",             href: "/blog" },
+  { label: "Projects",   href: "/projects" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Research",   href: "/research" },
+];
+
+/** Work history, newest first. Keep it in step with the resume. */
+export const EXPERIENCE: Job[] = [
+  {
+    role: "Senior DevOps Associate",
+    company: "Algorithmic trading firm",
+    place: "Chicago",
+    dates: "Oct 2023 – now",
+    points: [
+      "Keep order-execution systems running through the trading day: on-call, production management and releases",
+      "Trace new production incidents to their cause with trading, development and exchange teams, then ship the fix",
+      "Built a Python orchestrator that starts, checks and stops trading systems around each session",
+    ],
+  },
+  {
+    role: "Operations Engineer",
+    company: "Cardinal Capital",
+    place: "Chicago",
+    dates: "Apr 2022 – Jun 2023",
+    points: [
+      "Set up trading infrastructure, and Airflow pipelines that monitor how trade algorithms perform",
+      "Built real-time dashboards for trade data and trade errors",
+    ],
+  },
+  {
+    role: "Systems Engineer",
+    company: "Modis, for Fujifilm",
+    place: "Rochester, NY",
+    dates: "May 2021 – Mar 2022",
+    points: ["Cut server downtime between releases from 15 minutes to 30 seconds"],
+  },
 ];
 
 export const PROJECTS: Project[] = [
@@ -65,29 +97,11 @@ export const METRICS: Metric[] = [
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { platform: "GitHub", url: "https://github.com/chintamani", icon: "github" },
-  { platform: "LinkedIn", url: "https://linkedin.com/in/chintamani", icon: "linkedin" },
-  { platform: "Twitter", url: "https://twitter.com/chintamani", icon: "twitter" },
+  { platform: "GitHub", url: "https://github.com/chintamanichavan", icon: "github" },
+  { platform: "LinkedIn", url: "https://www.linkedin.com/in/chintamanichavan", icon: "linkedin" },
 ];
 
 export const ENGINEERING_PROJECTS: EngineeringProject[] = [
-  {
-    id: "trading-signal-replication",
-    icon: "▤",
-    title: "Trading Signal Replication",
-    subtitle: "Quant research · Statistics · Finished",
-    description:
-      "Do published trading signals last? I rebuilt the tests for 212 signals from finance journals on daily data through 2024, checked each against the usual t\u00a0=\u00a02 bar and the stricter t\u00a0=\u00a03 multiple-testing bar, and measured what each kept after its paper came out.",
-    tags: ["Quant research", "Statistics"],
-    liveUrl: "/projects/trading-signal-replication",
-    category: "other",
-    year: "2026",
-    highlights: [
-      "Signals keep about 69% of their return before publication and 48% after",
-      "The stricter t = 3 bar did not pick the signals that last: a prediction I got wrong",
-      "Every prediction written down before the data was opened",
-    ],
-  },
   {
     id: "order-matching-engine",
     icon: "⚡",
@@ -123,6 +137,23 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
       "Latency study: declaring a gap went from 27 µs to 1.2 µs; the everyday tail is the first read of each packet",
       "A/B line arbitration, gap recovery and a price-level book",
       "Only run against synthetic venues so far",
+    ],
+  },
+  {
+    id: "trading-signal-replication",
+    icon: "▤",
+    title: "Trading Signal Replication",
+    subtitle: "Quant research · Statistics · Finished",
+    description:
+      "Do published trading signals last? I rebuilt the tests for 212 signals from finance journals on daily data through 2024, checked each against the usual t\u00a0=\u00a02 bar and the stricter t\u00a0=\u00a03 multiple-testing bar, and measured what each kept after its paper came out.",
+    tags: ["Quant research", "Statistics"],
+    liveUrl: "/projects/trading-signal-replication",
+    category: "other",
+    year: "2026",
+    highlights: [
+      "Signals keep about 69% of their return before publication and 48% after",
+      "The stricter t = 3 bar did not pick the signals that last: a prediction I got wrong",
+      "Every prediction written down before the data was opened",
     ],
   },
   {

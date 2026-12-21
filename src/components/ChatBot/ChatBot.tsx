@@ -9,29 +9,29 @@ interface Message {
 
 const GREETING: Message = {
   role: "assistant",
-  content: "Hi! Ask me anything about Chintamani — his research, projects, or background.",
+  content: "Hi! Ask me anything about Chintamani — his work, projects or background.",
 };
 
 const FAQ: { keywords: string[]; answer: string }[] = [
   {
     keywords: ["hi", "hello", "hey", "sup", "greet"],
     answer:
-      "Hey! I'm a bot that knows all about Chintamani. Ask me about his research, projects, or how to get in touch.",
+      "Hey! I'm a bot that knows all about Chintamani. Ask me about his work, his projects, or how to get in touch.",
   },
   {
-    keywords: ["who", "about", "chintamani", "yourself", "background", "experience", "introduce", "tell me"],
+    keywords: ["who", "about", "chintamani", "yourself", "background", "experience", "work", "devops", "introduce", "tell me"],
     answer:
-      "Chintamani Chavan is a PhD Researcher and Applied Scientist working on AI/ML — from theory to production systems. He also has 5 years of industry experience building high-performance engineering systems.",
+      "Chintamani is a systems engineer in Chicago with more than 4 years at trading firms. He keeps order-execution systems running through the trading day and builds automation in Python, Java and C++. Outside work he builds low-latency C++ systems. The Experience section on the home page has the details.",
   },
   {
     keywords: ["phd", "research", "studying", "degree", "university", "academia", "academic"],
     answer:
-      "Chintamani is currently pursuing a PhD focused on AI/ML. He's interested in quantum computing as a longer-term research frontier.",
+      "Alongside work, Chintamani is doing a part-time PhD in AI/ML. The Research page lists the papers he is working toward. None is published yet.",
   },
   {
-    keywords: ["project", "built", "build", "work", "portfolio", "system", "demo", "made", "create"],
+    keywords: ["project", "built", "build", "portfolio", "system", "demo", "made", "create"],
     answer:
-      "He is building two systems in C++23, both public on GitHub and both still in progress: an Order Matching Engine, which runs in your browser on its project page, and a Market Data Feed Handler. Each project page lists what is built and what is not yet. An 8-ball pool game with its own physics engine is also in progress. Four more are planned: a quantum circuit optimizer, swarm coordination software, crop monitoring from satellite images, and a market simulator with learning agents.",
+      "He is building two systems in C++23, both public on GitHub and both still in progress: an Order Matching Engine, which runs in your browser on its project page, and a Market Data Feed Handler. Each project page lists what is built and what is not yet. He also finished a study of 212 published trading signals, and is building an 8-ball pool game with its own physics engine.",
   },
   {
     keywords: ["trade", "trading", "matching", "order", "c++", "cpp", "rust", "engine", "latency", "lob", "orderbook"],
@@ -44,19 +44,14 @@ const FAQ: { keywords: string[]; answer: string }[] = [
       "The Market Data Feed Handler decodes an exchange's live price feed and rebuilds the order book, recovering when packets are lost. It handles redundant A and B lines, gap recovery and replay. 193 tests pass, but it has only run against synthetic venues so far. The same latency study measured it: a datagram takes 20 ns at the median and 430 ns at p99.9, and the slowest calls are recoveries after a lost packet; declaring a gap went from 27 µs to 1.2 µs after one fix.",
   },
   {
-    keywords: ["quantum", "qiskit", "nisq", "qubit", "vqe", "qaoa", "cirq"],
+    keywords: ["contact", "email", "reach", "hire", "opportunit", "internship", "job", "jobs", "recruit", "connect"],
     answer:
-      "Quantum computing is a longer-term frontier for Chintamani. He's exploring variational algorithms, error mitigation on NISQ devices, and the intersection of quantum computation with ML.",
-  },
-  {
-    keywords: ["contact", "email", "reach", "hire", "opportunit", "internship", "job", "recruit", "connect"],
-    answer:
-      "You can reach Chintamani via the 'Send an Email' button in the Find Me section, or connect on GitHub, LinkedIn, or Google Scholar.",
+      "Email is best: chintamani.chavan07@gmail.com. GitHub and LinkedIn are linked at the bottom of every page.",
   },
   {
     keywords: ["github", "linkedin", "scholar", "social", "link", "profile", "follow"],
     answer:
-      "You can find Chintamani on GitHub, LinkedIn, and Google Scholar — links are in the 'Find Me' section at the bottom of the page.",
+      "GitHub and LinkedIn are linked at the bottom of every page.",
   },
   {
     keywords: ["publication", "paper", "publish", "paper", "preprint", "arxiv", "journal", "conference"],
@@ -72,9 +67,15 @@ const FALLBACK: Message = {
   showEmail: true,
 };
 
+/** Keywords match from the start of a word; short ones must be the whole word, so "hi" is not found in "machine" or "hire". */
+function mentions(input: string, keyword: string): boolean {
+  const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const end = keyword.length <= 3 ? "(?![a-z0-9])" : "";
+  return new RegExp(`(?<![a-z0-9])${escaped}${end}`, "i").test(input);
+}
+
 function match(input: string): Message {
-  const lower = input.toLowerCase();
-  const hit = FAQ.find((f) => f.keywords.some((k) => lower.includes(k)));
+  const hit = FAQ.find((f) => f.keywords.some((k) => mentions(input, k)));
   if (hit) return { role: "assistant", content: hit.answer };
   return FALLBACK;
 }

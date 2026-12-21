@@ -46,3 +46,24 @@ export function ArbitrationFigure() {
     </svg>
   );
 }
+
+/** The share of a published signal's return that survives, before and after its paper. */
+export function KeptReturnFigure() {
+  const rows = [
+    { label: "In the paper", kept: 100 },
+    { label: "Before publication", kept: 69 },
+    { label: "After publication", kept: 48 },
+  ];
+  return (
+    <svg viewBox="0 0 240 120" className={styles.plate} role="img"
+         aria-label="Signals keep 69 percent of their return before publication and 48 percent after">
+      {rows.map(({ label, kept }, i) => (
+        <g key={label}>
+          <text x="8" y={16 + i * 38} className={styles.axis}>{label}</text>
+          <rect x="8" y={21 + i * 38} width={kept * 1.9} height="13" className={i === 2 ? styles.ask : styles.kept} />
+          <text x={14 + kept * 1.9} y={31 + i * 38} className={styles.axis}>{kept}%</text>
+        </g>
+      ))}
+    </svg>
+  );
+}

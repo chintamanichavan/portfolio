@@ -1,12 +1,7 @@
+import { SITE_CONFIG, SOCIAL_LINKS } from "../../data/content";
 import styles from "./Contact.module.css";
 
-const EMAIL = "chintamani.chavan07@gmail.com";
-
-const SOCIALS = [
-  { label: "GitHub",         href: "https://github.com/chintamani" },
-  { label: "LinkedIn",       href: "https://linkedin.com/in/chintamani" },
-  { label: "Google Scholar", href: "https://scholar.google.com/citations?user=chintamani" },
-];
+const EMAIL = SITE_CONFIG.email;
 
 /** The production end of the page: a console block with the ways to reach me. */
 export function Contact() {
@@ -16,9 +11,9 @@ export function Contact() {
       <a href={`mailto:${EMAIL}`} className={styles.title}>Write to me.</a>
       <div className={styles.socials}>
         <a href={`mailto:${EMAIL}`} className={styles.socialLink}>{EMAIL}</a>
-        {SOCIALS.map((s) => (
-          <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
-            {s.label}
+        {SOCIAL_LINKS.map((s) => (
+          <a key={s.platform} href={s.url} target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+            {s.platform}
           </a>
         ))}
       </div>

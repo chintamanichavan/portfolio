@@ -17,3 +17,16 @@
 }
 
 .reading b { font-weight: 500; color: var(--ink); }
+
+.again {
+  padding: 0;
+  border: none;
+  background: none;
+  font: 500 12px/1.5 var(--mono);
+  color: var(--signal);
+  cursor: pointer;
+}
+
+.again:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Keeps its place, so nothing moves when the search ends. */
+.again:disabled { visibility: hidden; }

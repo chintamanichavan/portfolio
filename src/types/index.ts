@@ -59,6 +59,14 @@ export interface EngineeringProject {
   highlights?: string[];
 }
 
+export interface Job {
+  role: string;
+  company: string;
+  place: string;
+  dates: string;
+  points: string[];
+}
+
 export interface ResearchPaper {
   id: string;
   title: string;

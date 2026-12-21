@@ -4,7 +4,7 @@ export function ProjectsHero() {
   return (
     <PageHead
       title="Projects"
-      lead="One finished study, three projects in progress, and four planned."
+      lead="Systems I built, with what I expected and what I measured."
     />
   );
 }

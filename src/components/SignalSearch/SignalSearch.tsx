@@ -12,7 +12,9 @@ import styles from "./SignalSearch.module.css";
 
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const SECONDS_PER_CANDIDATE = 0.03;  // about twelve seconds for the whole search
+const SECONDS_PER_CANDIDATE = 0.0175;  // seven seconds for the whole search
+const EASE = 9;                      // how fast bars rise to their count, per second
+const PULSE_SECONDS = 0.9;           // the ring that marks a find
 const FROM = -4, TO = 7;             // t-statistics drawn along the axis
 const BIN = 0.25;
 
@@ -28,6 +30,7 @@ export function SignalSearch() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const limit = luckLimit(CANDIDATES);
   const [reading, setReading] = useState<Reading>({ tried: 0, pastNaive: 0, found: 0 });
+  const [run, setRun] = useState(0);  // each new run draws a new market
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -36,8 +39,10 @@ export function SignalSearch() {
 
     const bins = Math.round((TO - FROM) / BIN);
     const counts = new Array<number>(bins).fill(0);
+    const shown = new Array<number>(bins).fill(0);  // bar heights on screen, easing toward counts
+    const foundAt = new Map<number, number>();      // when each find was made, for its ring
     let search: ReturnType<typeof runSearch> | null = null;
-    let tried = 0, elapsed = 0, last = 0, frame = 0, visible = true;
+    let tried = 0, elapsed = 0, settled = false, last = 0, frame = 0, visible = true;
 
     const draw = () => {
       const width = canvas.clientWidth, height = canvas.clientHeight;
@@ -52,13 +57,13 @@ export function SignalSearch() {
       const floor = height * 0.84, top = height * 0.1;
       const x = (t: number) => ((t - FROM) / (TO - FROM)) * width;
       // Room for the curve's peak or the tallest bar, whichever is higher.
-      const most = Math.max(CANDIDATES * BIN * bell(0) * 1.18, Math.max(...counts) * 1.08);
+      const most = Math.max(CANDIDATES * BIN * bell(0) * 1.18, Math.max(...shown) * 1.08);
       const y = (count: number) => floor - (count / most) * (floor - top);
       const label = `500 ${Math.max(10, Math.min(12, width * 0.02))}px "IBM Plex Mono", ui-monospace, monospace`;
 
       // The two lines: where single-test "significance" starts, and where luck
       // runs out for this many tries.
-      const line = (t: number, colour: string, dash: number[], text: string) => {
+      const line = (t: number, colour: string, dash: number[], ...text: string[]) => {
         ctx.strokeStyle = colour;
         ctx.lineWidth = 1;
         ctx.setLineDash(dash);
@@ -70,17 +75,17 @@ export function SignalSearch() {
         ctx.fillStyle = colour;
         ctx.font = label;
         ctx.textAlign = "left";
-        ctx.fillText(text, x(t) + 5, top + 4);
+        text.forEach((row, i) => ctx.fillText(row, x(t) + 5, top + 4 + i * 15));
       };
       line(NAIVE_LINE, SOFT, [2, 3], "t = 2");
-      line(limit, INK, [], `t = ${limit.toFixed(1)}, bar for ${CANDIDATES} tries`);
+      line(limit, INK, [], `t = ${limit.toFixed(1)}`, `${CANDIDATES} tries`);
 
       // Measured: one bar per quarter of a t, counting the candidates tried.
       ctx.lineWidth = 1;
       const step = width / bins;
       for (let i = 0; i < bins; i++) {
-        const count = counts[i] ?? 0;
-        if (count === 0) continue;
+        const count = shown[i] ?? 0;
+        if (count < 0.02) continue;
         const barTop = y(count);
         ctx.fillStyle = PAPER;
         ctx.strokeStyle = INK;
@@ -113,11 +118,24 @@ export function SignalSearch() {
           const colour = done && !real ? SOFT : SIGNAL;
           ctx.fillStyle = colour;
           ctx.beginPath();
-          ctx.arc(x(t), floor - Math.max(10, height * 0.05), Math.max(3.5, width * 0.009), 0, Math.PI * 2);
+          ctx.arc(x(t), floor - Math.max(10, height * 0.05), Math.max(4.5, width * 0.012), 0, Math.PI * 2);
           ctx.fill();
+          const age = (elapsed - (foundAt.get(k) ?? -Infinity)) / PULSE_SECONDS;
+          if (age < 1) {
+            ctx.globalAlpha = 1 - age;
+            ctx.strokeStyle = colour;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(x(t), floor - Math.max(10, height * 0.05), 5 + age * width * 0.07, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
           ctx.font = label;
-          ctx.textAlign = "center";
-          ctx.fillText(!done ? "found" : real ? "real signal" : "luck", x(t), floor - Math.max(22, height * 0.1));
+          // Centred over the dot, but never across the line it cleared.
+          const name = !done ? "found" : real ? "real signal" : "luck";
+          ctx.textAlign = "left";
+          const left = Math.max(x(limit) + 6, x(t) - ctx.measureText(name).width / 2);
+          ctx.fillText(name, left, floor - Math.max(22, height * 0.1));
         }
       }
 
@@ -142,6 +160,7 @@ export function SignalSearch() {
       for (; tried < upTo; tried++) {
         const bin = Math.floor((search.t[tried]! - FROM) / BIN);
         if (bin >= 0 && bin < bins) counts[bin] = (counts[bin] ?? 0) + 1;
+        if (search.t[tried]! > limit) foundAt.set(tried, elapsed);
       }
       const seen = search.t.slice(0, tried);
       setReading({ tried, pastNaive: seen.filter((t) => t > NAIVE_LINE).length, found: seen.filter((t) => t > limit).length });
@@ -151,9 +170,13 @@ export function SignalSearch() {
       frame = requestAnimationFrame(tick);
       const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
-      if (!visible || document.hidden || tried >= CANDIDATES) return;
+      if (!visible || document.hidden || settled) return;
       elapsed += dt;
-      testUpTo(Math.min(CANDIDATES, Math.floor(elapsed / SECONDS_PER_CANDIDATE)));
+      if (tried < CANDIDATES) testUpTo(Math.min(CANDIDATES, Math.floor(elapsed / SECONDS_PER_CANDIDATE)));
+      const step = 1 - Math.exp(-EASE * dt);
+      for (let i = 0; i < bins; i++) shown[i] = shown[i]! + (counts[i]! - shown[i]!) * step;
+      // Keep drawing until the last bars and rings have come to rest.
+      settled = elapsed > CANDIDATES * SECONDS_PER_CANDIDATE + 1.5;
       draw();
     };
 
@@ -166,6 +189,8 @@ export function SignalSearch() {
       search = runSearch(Math.floor(Math.random() * 2 ** 31));
       if (REDUCED_MOTION) {  // no animation: run the whole search and show the result
         testUpTo(CANDIDATES);
+        counts.forEach((count, i) => { shown[i] = count; });
+        foundAt.clear();
         draw();
         return;
       }
@@ -177,7 +202,7 @@ export function SignalSearch() {
       watcher.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [limit]);
+  }, [limit, run]);
 
   // What luck alone would put past each line, for the candidates tried so far.
   const luckPastNaive = reading.tried * tail(NAIVE_LINE);
@@ -188,7 +213,7 @@ export function SignalSearch() {
         ref={canvasRef}
         className={styles.plot}
         role="img"
-        aria-label="A histogram of t-statistics from candidate trading signals, filling in under the bell curve luck alone would give, with one real signal standing out past the luck limit"
+        aria-label="A histogram of t-statistics from candidate trading signals, filling in under the bell curve luck alone would give, with one real signal standing out past the line set for 400 tries"
       />
       <p className={styles.reading}>
         <span>
@@ -197,6 +222,9 @@ export function SignalSearch() {
         <span>
           found: <b>{reading.found}</b> of <b>{reading.tried}</b> tried
         </span>
+        <button type="button" className={styles.again} onClick={() => setRun(run + 1)} disabled={reading.tried < CANDIDATES}>
+          run again
+        </button>
       </p>
     </div>
   );

@@ -1,18 +1,27 @@
-import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, type ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Contact } from "../components";
 import { SignalSearch } from "../components/SignalSearch";
-import { ENGINEERING_PROJECTS, SITE_CONFIG } from "../data/content";
-import { ArbitrationFigure, OrderBookFigure } from "./LandingFigures";
+import { ENGINEERING_PROJECTS, EXPERIENCE, SITE_CONFIG } from "../data/content";
+import { ArbitrationFigure, KeptReturnFigure, OrderBookFigure } from "./LandingFigures";
 import styles from "./LandingPage.module.css";
 
 /** Which figure illustrates which project, in display order. */
 const PLATES: { id: string; figure: ReactNode }[] = [
   { id: "order-matching-engine",    figure: <OrderBookFigure /> },
   { id: "market-data-feed-handler", figure: <ArbitrationFigure /> },
+  { id: "trading-signal-replication", figure: <KeptReturnFigure /> },
 ];
 
 export function LandingPage() {
+  const { hash } = useLocation();
+
+  // Arriving from another page at /#experience: the browser looked for the
+  // section before it was on the page, so go to it now.
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
+
   return (
     <main className={styles.page}>
       <section className={styles.hero}>
@@ -23,14 +32,14 @@ export function LandingPage() {
           <p className={styles.byline}>
             {SITE_CONFIG.name} <span>·</span> {SITE_CONFIG.title}
           </p>
+          <p className={styles.pitch}>{SITE_CONFIG.tagline}</p>
         </div>
         <figure className={styles.lead}>
           <SignalSearch />
           <figcaption>
-            <b>Fig. 1</b> Looking for a trading signal. Your browser is testing 400 candidate
-            signals on ten years of simulated market data; one of them is real. The dashed curve
-            is what luck alone would give. Clearing t = 2 is common luck. Only a signal past the
-            limit set for 400 tries counts as found.
+            <b>Fig. 1</b> Your browser is testing 400 trading signals on simulated market data.
+            One is real. The dashed curve is what luck alone would give; only a signal past the
+            solid line counts as found.
           </figcaption>
         </figure>
       </section>
@@ -54,6 +63,24 @@ export function LandingPage() {
             );
           })}
         </div>
+      </section>
+
+      <section className={styles.section} id="experience">
+        <h2 className={styles.heading}>Experience</h2>
+        <ol className={styles.jobs}>
+          {EXPERIENCE.map((job) => (
+            <li key={job.dates} className={styles.job}>
+              <p className={styles.dates}>{job.dates}</p>
+              <div>
+                <h3>{job.role}</h3>
+                <p className={styles.company}>{job.company}, {job.place}</p>
+                <ul>
+                  {job.points.map((point) => <li key={point}>{point}</li>)}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <Contact />
