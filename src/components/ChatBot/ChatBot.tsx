@@ -31,7 +31,7 @@ const FAQ: { keywords: string[]; answer: string }[] = [
   {
     keywords: ["project", "built", "build", "portfolio", "system", "demo", "made", "create"],
     answer:
-      "He is building two systems in C++23, both public on GitHub and both still in progress: an Order Matching Engine, which runs in your browser on its project page, and a Market Data Feed Handler. Each project page lists what is built and what is not yet. He also finished a study of 212 published trading signals, and is building an 8-ball pool game with its own physics engine.",
+      "He is building two systems in C++23, both public on GitHub and both still in progress: an Order Matching Engine, which runs in your browser on its project page, and a Market Data Feed Handler. Each project page lists what is built and what is not yet. He also finished a study of 212 published trading signals, and is building an 8-ball pool game with its own physics engine, and wrote a Snake game for Android.",
   },
   {
     keywords: ["trade", "trading", "matching", "order", "c++", "cpp", "rust", "engine", "latency", "lob", "orderbook"],

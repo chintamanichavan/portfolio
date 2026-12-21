@@ -199,6 +199,24 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
     ],
   },
   {
+    id: "snake-android-game",
+    icon: "◫",
+    title: "Snake for Android",
+    subtitle: "Android · Kotlin · Playable",
+    description:
+      "The classic game, where you race a ghost of your own best run. A game is saved as its random seed and one letter per move, then replayed step for step beside you. In the daily mode, everyone gets the same board that day.",
+    tags: ["Kotlin", "Android", "Deterministic replay"],
+    sourceUrl: "https://github.com/chintamanichavan/Snake",
+    category: "other",
+    year: "2026",
+    highlights: [
+      "A saved run is replayed on load and refused if it does not reach its own score",
+      "The longest possible game, 35,822 moves, fits in a 36 KB file",
+      "Measured on an emulator: racing the ghost still misses at most 0.21% of frames, against a budget of 1%",
+      "Not on Google Play yet",
+    ],
+  },
+  {
     id: "crop-monitoring-from-satellite-images",
     icon: "◇",
     title: "Crop Monitoring from Satellite Images",
