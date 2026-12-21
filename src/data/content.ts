@@ -30,9 +30,9 @@ export const EXPERIENCE: Job[] = [
     place: "Chicago",
     dates: "Oct 2023 – now",
     points: [
-      "Keep order-execution systems running through the trading day: on-call, production management and releases",
-      "Trace new production incidents to their cause with trading, development and exchange teams, then ship the fix",
-      "Built a Python orchestrator that starts, checks and stops trading systems around each session",
+      "On-call and production support for trading systems",
+      "Releases, monitoring and incident follow-up",
+      "Python automation for daily start-up, shutdown and health checks",
     ],
   },
   {
@@ -41,8 +41,8 @@ export const EXPERIENCE: Job[] = [
     place: "Chicago",
     dates: "Apr 2022 – Jun 2023",
     points: [
-      "Set up trading infrastructure, and Airflow pipelines that monitor how trade algorithms perform",
-      "Built real-time dashboards for trade data and trade errors",
+      "Airflow pipelines for daily workflows and trade analysis",
+      "Dashboards for trade data and trade errors, in Streamlit and React",
     ],
   },
   {
@@ -50,7 +50,10 @@ export const EXPERIENCE: Job[] = [
     company: "Modis, for Fujifilm",
     place: "Rochester, NY",
     dates: "May 2021 – Mar 2022",
-    points: ["Cut server downtime between releases from 15 minutes to 30 seconds"],
+    points: [
+      "Automated builds and Docker deployments for a kiosk web app",
+      "A build script that shortened release downtime from 15 minutes to 30 seconds",
+    ],
   },
 ];
 

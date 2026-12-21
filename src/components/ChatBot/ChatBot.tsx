@@ -21,7 +21,7 @@ const FAQ: { keywords: string[]; answer: string }[] = [
   {
     keywords: ["who", "about", "chintamani", "yourself", "background", "experience", "work", "devops", "introduce", "tell me"],
     answer:
-      "Chintamani is a senior DevOps engineer at Sunrise Futures in Chicago, with more than 4 years at trading firms. He keeps order-execution systems running through the trading day and builds automation in Python, Java and C++. Outside work he is learning to build low-latency C++ systems. The Experience section on the home page has the details.",
+      "Chintamani is a senior DevOps engineer at Sunrise Futures in Chicago, with more than 4 years at trading firms. He works on production support, releases and automation for trading systems. Outside work he is learning to build low-latency C++ systems. The Experience section on the home page has the details.",
   },
   {
     keywords: ["degree", "university", "education", "school", "college", "master"],
