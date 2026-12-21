@@ -11,9 +11,7 @@ import type { NavLink, Project, Metric, SocialLink, EngineeringProject, Job, Res
 
 export const SITE_CONFIG = {
   name: "Chintamani Chavan",
-  title: "Senior DevOps Engineer · Chicago",
-  tagline:
-    "Senior DevOps engineer at Sunrise Futures. On my own time, I’m building the parts of an exchange, starting with the matching engine shown here.",
+  title: "Senior DevOps Engineer at Sunrise Futures, Chicago",
   email: "chintamani.chavan07@gmail.com",
   copyright: `© ${new Date().getFullYear()} Chintamani Chavan. All rights reserved.`,
 } as const;

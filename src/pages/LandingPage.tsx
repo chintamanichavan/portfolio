@@ -34,7 +34,6 @@ export function LandingPage() {
           <p className={styles.byline}>
             {SITE_CONFIG.name} <span>·</span> {SITE_CONFIG.title}
           </p>
-          <p className={styles.pitch}>{SITE_CONFIG.tagline}</p>
         </div>
         <figure className={styles.lead}>
           <OrderBookFilm onSession={nextSession} />
