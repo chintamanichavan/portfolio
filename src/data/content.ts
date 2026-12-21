@@ -11,7 +11,7 @@ import type { NavLink, Project, Metric, SocialLink, EngineeringProject, Job, Res
 
 export const SITE_CONFIG = {
   name: "Chintamani Chavan",
-  title: "Systems Engineer · Chicago",
+  title: "Senior DevOps Engineer · Chicago",
   tagline:
     "I keep live trading systems running, and build C++ systems to find out where the time goes.",
   email: "chintamani.chavan07@gmail.com",
@@ -27,7 +27,7 @@ export const NAV_LINKS: NavLink[] = [
 /** Work history, newest first. Keep it in step with the resume. */
 export const EXPERIENCE: Job[] = [
   {
-    role: "Senior DevOps Associate",
+    role: "Senior DevOps Engineer",
     company: "Algorithmic trading firm",
     place: "Chicago",
     dates: "Oct 2023 – now",

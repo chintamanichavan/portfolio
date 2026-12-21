@@ -21,7 +21,7 @@ const FAQ: { keywords: string[]; answer: string }[] = [
   {
     keywords: ["who", "about", "chintamani", "yourself", "background", "experience", "work", "devops", "introduce", "tell me"],
     answer:
-      "Chintamani is a systems engineer in Chicago with more than 4 years at trading firms. He keeps order-execution systems running through the trading day and builds automation in Python, Java and C++. Outside work he builds low-latency C++ systems. The Experience section on the home page has the details.",
+      "Chintamani is a senior DevOps engineer in Chicago with more than 4 years at trading firms. He keeps order-execution systems running through the trading day and builds automation in Python, Java and C++. Outside work he builds low-latency C++ systems. The Experience section on the home page has the details.",
   },
   {
     keywords: ["phd", "research", "studying", "degree", "university", "academia", "academic"],
