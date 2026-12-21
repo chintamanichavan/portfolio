@@ -32,7 +32,7 @@ export const EXPERIENCE: Job[] = [
     points: [
       "On-call and production support for trading systems",
       "Releases, monitoring and incident follow-up",
-      "Python automation for daily start-up, shutdown and health checks",
+      "Automation apps in Python, and GUI applications in Java and C++",
     ],
   },
   {
