@@ -28,7 +28,7 @@ export const NAV_LINKS: NavLink[] = [
 export const EXPERIENCE: Job[] = [
   {
     role: "Senior DevOps Engineer",
-    company: "Algorithmic trading firm",
+    company: "Sunrise Futures",
     place: "Chicago",
     dates: "Oct 2023 – now",
     points: [
